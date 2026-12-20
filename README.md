@@ -11,6 +11,7 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 
 | Area | Before | Now |
 |---|---|---|
+| **Images** | Celebrity/Instagram photos pulled into the design gallery | All borrowed photos removed — owner's own photos + original woven-swatch artwork |
 | **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, **Bodoni Moda + Jost**, new gold crest logo, rounded cards, generous whitespace |
 | **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 5 pages at root: Home, **Fabrics (NEW)**, Designs, About, Contact + 404 |
 | **New Launch** | — | Dedicated **Fabrics page**: Premium Linen, Pure Cotton, Cotton Printed, Cotton Twill/Oxford, Linen–Cotton Blend, Formal Pant Cloth — with filters + comparison table |
@@ -45,8 +46,9 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 │   ├── css/style.css     ← Single elegant design system (all pages)
 │   ├── js/app.js         ← Fixed, accessible vanilla JS (no libraries)
 │   ├── js/chatbot.js     ← Shop assistant: keyword engine + optional AI model (config at top)
-│   └── images/           ← Logo + all photos (renamed: no spaces/parens, typo fixed)
-├── docs/UI-FLOW.md       ← Full UI flow + SEO flow + hosting flow diagrams
+│   └── images/           ← Owner's own photos + original fabric-swatch artwork (no borrowed images)
+├── docs/UI-FLOW.md       ← Full UI flow + SEO flow + theme flow + hosting flow
+├── docs/LEGAL-AND-LICENCES.md ← Image licensing, Udyam/GST/trade licence, trademark (name lock)
 └── new project/          ← OLD site (kept for reference — not linked anywhere)
 ```
 

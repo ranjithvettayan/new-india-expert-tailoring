@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="New India Expert Tailoring monogram">
+  <title>New India Expert Tailoring</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD3A3"/>
+      <stop offset=".45" stop-color="#D2AE72"/>
+      <stop offset="1" stop-color="#A8863F"/>
+    </linearGradient>
+    <radialGradient id="ink" cx=".35" cy=".28" r=".85">
+      <stop offset="0" stop-color="#2C2822"/>
+      <stop offset="1" stop-color="#16130F"/>
+    </radialGradient>
+  </defs>
+
+  <!-- emblem body -->
+  <circle cx="60" cy="60" r="58" fill="url(#ink)"/>
+  <circle cx="60" cy="60" r="55.2" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity=".85"/>
+  <circle cx="60" cy="60" r="50.5" fill="none" stroke="url(#gold)" stroke-width=".7" opacity=".45"/>
+
+  <!-- N monogram -->
+  <path d="M46.5 74.5V47.5L73.5 72.5V45.5" fill="none" stroke="url(#gold)" stroke-width="4.6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- tailor's stitch: rule + diamond -->
+  <path d="M42.5 87h11.5M66 87h11.5" stroke="url(#gold)" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
+  <path d="M60 83.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="url(#gold)"/>
+</svg>

@@ -94,7 +94,7 @@ Story → animated stats (50+, 450+) → Owner quote → Values (Honest Advice, 
 ### Contact — `contact.html`
 1. Left: shop details (2 phone numbers, email, address, hours, socials).
 2. Right: form (First/Last name, mobile, email, *Interested In* dropdown incl. each new fabric, message) → Formspree.
-3. Below: Google Map (Salem Main Road, Kallakurichi) + *Open in Google Maps*.
+3. Below: Google Map (Usha Complex, Puthu Veetu Santhu, opposite Mahalakshmi Theater) + *Open in Google Maps*.
 4. WhatsApp float always available for quick enquiries.
 
 ### 404 — `404.html`
@@ -112,16 +112,40 @@ Friendly message + *Back to Home* / *See New Fabrics*. `noindex` so Google ignor
 | Reveal | Sections fade/slide up on scroll (respects `prefers-reduced-motion`) |
 | Header | Gains shadow on scroll; Back-to-top appears after 600px |
 | Preloader | Thin gold bar animation, hides on load (2.5s fallback) — no heavy GIF |
-| WhatsApp 💬 | Opens `wa.me/919787248442` with pre-filled enquiry text |
+| WhatsApp 💬 | Opens `wa.me/919943357378` with pre-filled enquiry text |
+| Ask us 💬 (chat) | Opens the shop assistant panel; quick-reply chips; Escape closes |
 
 ## 5. Design System (elegant boutique look)
 
 - **Palette:** Ivory `#FAF7F1` background · Ink `#1C1A17` text/dark sections · Brass gold `#B9975B` accents · Soft gold `#F3EAD9` highlights.
-- **Type:** *Fraunces* (serif display for headings) + *Manrope* (clean sans for body).
+- **Type:** *Bodoni Moda* (high-contrast editorial serif for headings) + *Jost* (geometric sans for body).
+- **Logo:** new vector crest — ink disc, gold double ring, *N* monogram and a stitch-diamond; `logo.svg` (scales to any size) with a PNG fallback for icons.
 - **Shape:** 20px rounded cards, pill buttons, soft shadows — premium tailor feel (replaces the old dark-purple theme).
+- **Floating stack (bottom-right, low→high):** WhatsApp 💬 (20px) → Ask-us chatbot (88px) → back-to-top (152px).
 - **Responsive:** 3-col → 2-col (≤1024px) → 1-col (≤640px); mobile menu under 1024px; hero stacks; CTAs go full-width on phones.
 
-## 6. SEO Flow (how Google finds & ranks the site)
+## 6. Shop Assistant Flow (client-side chatbot)
+
+```
+Visitor taps "Ask us"  →  panel opens with greeting + chips
+        │
+        ├─ taps a chip ("New fabrics", "Prices", "Timings", "Location", "Call the shop")
+        │        └─ instant answer + next set of chips
+        │
+        └─ types a question
+                 ├─ keyword score vs 16 shop intents
+                 ├─ best match → answer with links (tel:, wa.me, fabrics.html, contact.html)
+                 └─ no match / off-topic → polite redirect + phone + WhatsApp
+```
+
+* Answers cover: new fabrics (linen, cotton, cotton printed, twill/oxford, blend, formal pant cloth),
+  stitching & alterations, measurements, prices, timings, address/map, contact, designs, experience,
+  delivery timing, booking, greetings and thanks.
+* Purely local: no API key, no network call, no cost. Off-topic questions (mobile, hotel, movies…) are declined.
+* Accessible: `role="log"` + `aria-live="polite"`, `aria-expanded` on the launcher, Escape closes and returns focus,
+  reduced-motion respected.
+
+## 7. SEO Flow (how Google finds & ranks the site)
 
 ```
 Crawl:  robots.txt → sitemap.xml (5 URLs) → each page
@@ -136,7 +160,7 @@ Rank:   Unique title + meta description per page
 Submit: Google Search Console → Sitemaps → paste sitemap.xml URL → Request Indexing
 ```
 
-## 7. Hosting Flow (GitHub Pages vs Netlify — both free)
+## 8. Hosting Flow (GitHub Pages vs Netlify — both free)
 
 ```
 Option A — GitHub Pages (current, keep as backup)

@@ -1,6 +1,6 @@
 /* ============================================================
    New India Expert Tailoring — Elegant Boutique Design System
-   Palette: Ivory / Ink / Brass Gold  •  Fonts: Fraunces + Manrope
+   Palette: Ivory / Ink / Brass Gold  •  Fonts: Bodoni Moda + Jost
    ============================================================ */
 *,*::before,*::after{margin:0;padding:0;border:0;outline:0;box-sizing:border-box;text-decoration:none;list-style:none}
 :root{
@@ -26,8 +26,8 @@
   --radius-sm:14px;
   --container:1200px;
   --transition:all .35s cubic-bezier(.4,0,.2,1);
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --serif:'Bodoni Moda','Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);line-height:1.7;color:var(--ink);background:var(--ivory);font-size:16px;overflow-x:hidden}
@@ -39,8 +39,8 @@ button{font-family:inherit;cursor:pointer}
 /* Accessibility utility: visible to screen readers, hidden on screen */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 section{padding:5.5rem 0}
-h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;font-weight:600;letter-spacing:-.01em}
-h1{font-size:clamp(2.4rem,5vw,3.8rem)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.14;font-weight:500;letter-spacing:-.015em;font-optical-sizing:auto}
+h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600}
 h2{font-size:clamp(1.9rem,3.5vw,2.6rem)}
 h3{font-size:1.35rem}
 h4{font-size:1.1rem}
@@ -84,7 +84,7 @@ p{color:var(--muted)}
 .site-header.scrolled{box-shadow:var(--shadow-sm)}
 .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:76px}
 .brand{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
-.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-soft);background:#fff}
+.brand img,.brand-mark{width:46px;height:46px;border-radius:50%;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(28,26,23,.16))}
 .brand-text{line-height:1.1}
 .brand-text strong{font-family:var(--serif);font-size:1.15rem;display:block;letter-spacing:.01em}
 .brand-text span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark)}
@@ -290,7 +290,7 @@ tr:nth-child(even) td{background:var(--ivory)}
 /* Floating */
 .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:60;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:var(--shadow-lg);transition:var(--transition)}
 .whatsapp-float:hover{transform:scale(1.08)}
-.back-top{position:fixed;right:20px;bottom:90px;z-index:60;background:var(--ink);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;opacity:0;visibility:hidden;transition:var(--transition);font-size:1.1rem}
+.back-top{position:fixed;right:20px;bottom:152px;z-index:60;background:var(--ink);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;opacity:0;visibility:hidden;transition:var(--transition);font-size:1.1rem}
 .back-top.show{opacity:1;visibility:visible}
 
 /* Reveal */
@@ -321,4 +321,70 @@ tr:nth-child(even) td{background:var(--ivory)}
   .badge-2{right:8px}
   .cta{padding:2.5rem 1.5rem}
   .contact-card,.form-card{padding:1.5rem}
+}
+
+/* ============================================================
+   Shop assistant (client-side chatbot) + floating stack
+   ============================================================ */
+.shop-chat{position:relative;z-index:70}
+.chat-launcher{position:fixed;right:20px;bottom:88px;z-index:70;display:flex;align-items:center;gap:.55rem;
+  background:var(--ink);color:#fff;border:1px solid #3A342B;border-radius:999px;padding:.85rem 1.15rem;
+  box-shadow:var(--shadow-lg);font-weight:700;font-size:.9rem;letter-spacing:.02em;transition:var(--transition)}
+.chat-launcher:hover{transform:translateY(-2px);background:#000}
+.chat-launcher-ic{display:grid;place-items:center;color:var(--gold)}
+.chat-launcher[aria-expanded="true"]{background:var(--gold-dark);border-color:var(--gold)}
+
+.chat-panel{position:fixed;right:20px;bottom:88px;z-index:71;width:min(370px,calc(100vw - 32px));
+  max-height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--paper);
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(28,26,23,.28)}
+.chat-panel[hidden]{display:none}
+
+.chat-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--dark);color:#fff}
+.chat-head img{border-radius:50%;flex-shrink:0}
+.chat-title{flex:1;line-height:1.2}
+.chat-title strong{display:block;font-family:var(--serif);font-size:1.02rem;color:#fff;letter-spacing:.01em}
+.chat-title span{font-size:.72rem;letter-spacing:.06em;color:#C7BBA6}
+.chat-close{background:none;color:#C7BBA6;font-size:1rem;line-height:1;padding:.35rem;border-radius:8px;transition:var(--transition)}
+.chat-close:hover{color:#fff;background:rgba(255,255,255,.1)}
+
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:
+  radial-gradient(circle at 100% 0,rgba(185,151,91,.08),transparent 60%),var(--ivory);min-height:220px}
+.chat-msg{max-width:88%;padding:.7rem .9rem;border-radius:16px;font-size:.88rem;line-height:1.55;
+  overflow-wrap:anywhere;animation:chatIn .25s ease}
+.chat-msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;color:var(--charcoal);align-self:flex-start}
+.chat-msg.user{background:var(--ink);color:#F6F1E7;border-bottom-right-radius:5px;align-self:flex-end}
+.chat-msg a{color:var(--gold-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.chat-msg strong{font-weight:700}
+@keyframes chatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.chat-msg.typing{display:flex;gap:4px;align-items:center;padding:.8rem .9rem}
+.chat-msg.typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.4;animation:chatDot 1.1s infinite}
+.chat-msg.typing i:nth-child(2){animation-delay:.18s}
+.chat-msg.typing i:nth-child(3){animation-delay:.36s}
+@keyframes chatDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+.chat-chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:.65rem .8rem;background:var(--paper);border-top:1px solid var(--line)}
+.chat-chips:empty{display:none}
+.chat-chip{font-size:.76rem;font-weight:700;color:var(--gold-dark);background:var(--gold-soft);
+  border:1px solid var(--line-dark);border-radius:999px;padding:.4rem .75rem;transition:var(--transition)}
+.chat-chip:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+.chat-form{display:flex;gap:.5rem;padding:.7rem .8rem;border-top:1px solid var(--line);background:var(--paper)}
+.chat-form input{flex:1;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff;
+  border:1px solid var(--line-dark);border-radius:999px;padding:.6rem .9rem;min-width:0}
+.chat-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chat-form button{background:var(--ink);color:var(--gold);border-radius:50%;width:38px;height:38px;
+  display:grid;place-items:center;flex-shrink:0;transition:var(--transition)}
+.chat-form button:hover{background:var(--gold-dark);color:#fff}
+.chat-note{margin:0;padding:.5rem .9rem .7rem;font-size:.7rem;color:var(--faint);text-align:center;background:var(--paper)}
+.chat-note a{color:var(--gold-dark);font-weight:700}
+
+@media(max-width:640px){
+  .chat-launcher{right:14px;bottom:84px;padding:.8rem .9rem;font-size:.82rem}
+  .chat-launcher-txt{display:none}
+  .chat-panel{right:10px;left:10px;width:auto;bottom:74px;max-height:calc(100vh - 100px);border-radius:18px}
+  .chat-log{min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+  .chat-msg,.chat-msg.typing i{animation:none}
 }

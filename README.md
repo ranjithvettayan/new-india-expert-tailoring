@@ -11,7 +11,7 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 
 | Area | Before | Now |
 |---|---|---|
-| **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, Fraunces + Manrope, rounded cards, generous whitespace |
+| **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, **Bodoni Moda + Jost**, new gold crest logo, rounded cards, generous whitespace |
 | **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 5 pages at root: Home, **Fabrics (NEW)**, Designs, About, Contact + 404 |
 | **New Launch** | — | Dedicated **Fabrics page**: Premium Linen, Pure Cotton, Cotton Printed, Cotton Twill/Oxford, Linen–Cotton Blend, Formal Pant Cloth — with filters + comparison table |
 | **SEO** | Only `<title>`, no meta description, no sitemap, no schema | Full SEO: meta/OG/Twitter, canonical, geo tags, JSON-LD (Store + FAQ + Products), `sitemap.xml`, `robots.txt`, semantic HTML, alt text, breadcrumbs |
@@ -19,6 +19,8 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 | **Performance** | 4 MB preloader GIF, Swiper + Matomo + Unicons on every page | No heavy libs, CSS preloader, lazy images, deferred JS, preconnected fonts |
 | **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
 | **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
+| **Brand** | 87×136 distorted gold thumbnail | New vector crest (`logo.svg`) — ink disc, gold double ring, N monogram + stitch diamond; crisp at every size, PNG fallback for icons |
+| **Assistant** | — | Client-side shop chatbot: answers fabrics, prices, timings, location, measurement & booking — 100% offline, no API key |
 
 ---
 
@@ -40,6 +42,7 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 ├── assets/
 │   ├── css/style.css     ← Single elegant design system (all pages)
 │   ├── js/app.js         ← Fixed, accessible vanilla JS (no libraries)
+│   ├── js/chatbot.js     ← Shop assistant (keyword engine, no API key, no network)
 │   └── images/           ← Logo + all photos (renamed: no spaces/parens, typo fixed)
 ├── docs/UI-FLOW.md       ← Full UI flow + SEO flow + hosting flow diagrams
 └── new project/          ← OLD site (kept for reference — not linked anywhere)
@@ -80,7 +83,7 @@ Everything below is **already implemented** in this branch. You only need to do 
 1. Go to **Google Search Console** (search.google.com/search-console) → Add property → enter your live URL.
 2. **Sitemaps** → paste `sitemap.xml` → Submit.
 3. **URL Inspection** → paste each page URL → *Request Indexing*.
-4. Create/claim your **Google Business Profile** (business.google.com) — search "tailor near me in Kallakurichi" is won here. Use the exact same name, address (72B, Salem Main Road), phone and hours as on the website.
+4. Create/claim your **Google Business Profile** (business.google.com) — search "tailor near me in Kallakurichi" is won here. Use the exact same name, address (Puthu Veetu Santhu, Usha Complex), phone and hours as on the website.
 5. Share the site on WhatsApp/Instagram/Facebook — OG tags make the preview look professional automatically.
 
 ### ✏️ When you edit content, keep SEO strong
@@ -146,7 +149,50 @@ requests, ETag, `Cache-Control: no-store` on HTML so edits show instantly, and a
 proper 404 that serves `404.html`). It replaces `python3 -m http.server`, which
 spams `BrokenPipeError` tracebacks and serves a generic 404.
 
+## Chatbot — what it is (and why there is no API key in it)
+
+`assets/js/chatbot.js` is a **fully client-side assistant**. It scores the visitor's question against 16 shop intents
+(fabrics, linen, cotton, printed, stitching, measurements, prices, timings, location, contact, designs, experience,
+delivery, booking, greeting, thanks), answers only about this shop, offers quick-reply chips, and politely declines
+off-topic questions. No network requests, no cost, nothing leaves the browser — so there is **nothing to abuse**.
+
+### Why the OpenRouter key is *not* in the code
+The site is public (GitHub Pages / Netlify). Any key pasted into `chatbot.js`, HTML or CSS is downloadable by anyone
+who opens DevTools, and it can be copied and billed to you within minutes.
+
+> ⚠️ **Rotate the key you shared in chat.** Open `openrouter.ai → Keys`, delete that key, create a new one. Treat a
+> key as burned the moment it is posted anywhere (chat, screenshot, WhatsApp, commit).
+
+### If you want LLM answers later (safe pattern)
+Keep the key on a server. With Netlify this is free and takes ~10 minutes:
+
+```js
+// netlify/functions/ask.js  — key lives in Netlify env vars, never in the HTML
+export default async (req) => {
+  const { q } = await req.json();
+  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.OPENROUTER_KEY}`,   // set in Netlify UI
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'openai/gpt-4o-mini',
+      messages: [
+        { role: 'system', content: 'You are the assistant for New India Expert Tailoring, Kallakurichi. Answer only about this shop: fabrics (linen, cotton, cotton printed, twill/oxford, blends, formal pant cloth), stitching, designs, timings (Mon-Sat 9AM-9PM), address (Usha Complex, opposite Mahalakshmi Theater, Puthu Veetu Santhu, Kallakurichi) and phone +91 99433 57378. If asked anything else, politely redirect.' },
+        { role: 'user', content: q }
+      ]
+    })
+  });
+  const data = await r.json();
+  return Response.json({ reply: data.choices[0].message.content });
+};
+```
+
+Then in `chatbot.js`, call `fetch('/.netlify/functions/ask', ...)` when `answerFor()` returns nothing.
+Netlify UI → Site settings → Environment variables → add `OPENROUTER_KEY`. The browser never sees it.
+
 ## Credits & Notes
-- Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · 72B, Salem Main Road, Kallakurichi.
+- Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · Puthu Veetu Santhu, Mahalakshmi Theater Opp., Usha Complex, Kallakurichi.
 - Contact form uses your existing **Formspree** endpoint (`xyyabeok`) — keep it, or switch to Netlify Forms later (free, no third party).
 - Old `new project/` folder is kept untouched for reference. New canonical URLs point to the root pages, so search engines will consolidate ranking there.

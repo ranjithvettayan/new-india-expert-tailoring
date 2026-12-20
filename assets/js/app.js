@@ -84,7 +84,8 @@
         btn.classList.add('active');
         var filter = btn.getAttribute('data-filter');
         items.forEach(function (item) {
-          var show = filter === 'all' || item.getAttribute('data-category') === filter;
+          var cats = (item.getAttribute('data-category') || '').split(/\s+/);
+          var show = filter === 'all' || cats.indexOf(filter) > -1;
           item.classList.toggle('hidden', !show);
         });
       });

@@ -133,7 +133,18 @@ Everything below is **already implemented** in this branch. You only need to do 
 
 No build step needed. Either:
 - Open `index.html` directly in a browser, **or**
-- Run a local server: `python3 -m http.server 8000` → open `http://localhost:8000`
+- Run the included zero-dependency dev server:
+
+```bash
+python3 serve.py            # http://localhost:8000  (binds 0.0.0.0 for live previews)
+python3 serve.py 8080       # custom port
+HOST=127.0.0.1 python3 serve.py   # loopback only
+```
+
+`serve.py` is a small stdlib-only static server (HTTP/1.1 keep-alive, gzip, Range
+requests, ETag, `Cache-Control: no-store` on HTML so edits show instantly, and a
+proper 404 that serves `404.html`). It replaces `python3 -m http.server`, which
+spams `BrokenPipeError` tracebacks and serves a generic 404.
 
 ## Credits & Notes
 - Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · 72B, Salem Main Road, Kallakurichi.

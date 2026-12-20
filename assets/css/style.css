@@ -9,9 +9,9 @@
   --ink:#1C1A17;
   --charcoal:#2B2823;
   --muted:#6F675E;
-  --faint:#9A9186;
+  --faint:#776D60;
   --gold:#B9975B;
-  --gold-dark:#9A7B4F;
+  --gold-dark:#7E6034;
   --gold-soft:#F3EAD9;
   --line:#E9E1D3;
   --line-dark:#D9CDB8;
@@ -134,7 +134,7 @@ p{color:var(--muted)}
 .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:76px}
 .brand{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
 /* owner's logo: portrait mark, shown whole (no circular crop) */
-.brand img,.brand-mark{height:46px;width:auto;max-width:46px;object-fit:contain;flex-shrink:0;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:1px;filter:drop-shadow(0 2px 6px rgba(28,26,23,.14))}
+.brand img,.brand-mark{height:46px;width:auto;max-width:46px;object-fit:contain;flex-shrink:0;border-radius:6px;filter:drop-shadow(0 2px 6px rgba(28,26,23,.18))}
 .brand-text{line-height:1.1}
 .brand-text strong{font-family:var(--serif);font-size:1.15rem;display:block;letter-spacing:.01em}
 .brand-text span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark)}
@@ -168,7 +168,7 @@ p{color:var(--muted)}
 .hero-proof div span{font-size:.8rem;font-weight:700;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
 .hero-media{position:relative}
 .hero-media .frame{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/4.6;background:var(--gold-soft)}
-.hero-media .frame img{width:100%;height:100%}
+.hero-media .frame img{width:100%;height:100%;object-position:center 28%}
 .hero-badge{position:absolute;background:var(--card);border-radius:16px;box-shadow:var(--shadow-md);padding:.9rem 1.1rem;display:flex;gap:.8rem;align-items:center}
 .hero-badge .dot{width:42px;height:42px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
 .hero-badge strong{font-size:.92rem;display:block;line-height:1.2}
@@ -211,6 +211,20 @@ p{color:var(--muted)}
 .craft-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
 .craft-icon{width:58px;height:58px;border-radius:16px;background:var(--gold-soft);display:grid;place-items:center;margin-bottom:1.1rem;overflow:hidden}
 .craft-icon img{width:36px;height:36px;object-fit:contain}
+/* monochrome line icons drawn for this site (mask = theme-aware colour) */
+.ic{display:block;width:26px;height:26px;background:var(--gold-dark);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain}
+.ic-medal{--m:url(../images/icon-medal.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-tape{--m:url(../images/icon-tape.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-button{--m:url(../images/icon-button.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-person{--m:url(../images/icon-person.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-machine{--m:url(../images/icon-machine.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-needle{--m:url(../images/icon-needle.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-chat{--m:url(../images/icon-chat.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-spool{--m:url(../images/icon-spool.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ic-hanger{--m:url(../images/icon-hanger.svg);-webkit-mask-image:var(--m);mask-image:var(--m)}
+html[data-theme="dark"] .ic{background:var(--gold)}
 .craft-card h3{margin-bottom:.5rem}
 .craft-card p{font-size:.93rem}
 .read-more{background:none;color:var(--gold-dark);font-weight:800;font-size:.88rem;margin-top:.8rem;padding:0}
@@ -326,7 +340,7 @@ tr:nth-child(even) td{background:var(--ivory)}
 .contact-detail{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #3A352E}
 .contact-detail:last-child{border:0}
 .contact-detail .ic{width:46px;height:46px;border-radius:50%;background:#2E2A24;display:grid;place-items:center;flex-shrink:0;font-size:1.1rem}
-.contact-detail strong{display:block;font-size:.95rem}
+.contact-detail strong{display:block;font-size:.95rem;overflow-wrap:anywhere}
 .contact-detail span{color:#B9AE9A;font-size:.9rem}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow-sm)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}

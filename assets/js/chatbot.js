@@ -30,6 +30,131 @@
     maps: 'https://www.google.com/maps/search/?api=1&query=Usha+Complex+Puthu+Veetu+Santhu+Kallakurichi+Tamil+Nadu'
   };
 
+  /* ============================================================
+     AI SETTINGS  —  edit these yourself, it is the only place
+     ------------------------------------------------------------
+     key      : OpenRouter key. Leave '' to run the free keyword
+                engine only (no network, no cost).
+     model    : any OpenRouter model id. Free ones you can try:
+                  'meta-llama/llama-3.3-70b-instruct:free'
+                  'deepseek/deepseek-r1:free'
+                  'google/gemma-3-27b-it:free'
+                  'qwen/qwen3-8b:free'
+     useProxy : true -> asks /.netlify/functions/ask instead, so the
+                key stays in a Netlify environment variable and is
+                never shipped to the browser (recommended).
+     ------------------------------------------------------------
+     ⚠️ This file is downloaded by every visitor. A key written in
+     `key` below can be copied by anyone who opens DevTools.
+     Use a key with a spending limit, and rotate it if it leaks.
+     ============================================================ */
+  var AI = window.NEW_INDIA_AI || {
+    enabled: true,
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'meta-llama/llama-3.3-70b-instruct:free',
+    key: '',                 // <-- paste your key here (or use useProxy)
+    useProxy: false,
+    proxyPath: '/.netlify/functions/ask',
+    maxHistory: 6,
+    timeout: 20000
+  };
+  window.NEW_INDIA_AI = AI;
+
+  function aiReady() {
+    return !!(AI.enabled && (AI.useProxy || (AI.key && AI.key.length > 12)));
+  }
+
+  var SYSTEM_PROMPT = [
+    'You are the friendly shop assistant for "New India Expert Tailoring" in Kallakurichi, Tamil Nadu, India.',
+    '',
+    'FACTS — use only these, never invent anything else:',
+    '- Owner: C. Ravichandhiran, 30 years of tailoring experience. The shop has served Kallakurichi for 22 years and is now in its 23rd year.',
+    '- Address: Puthu Veetu Santhu, Mahalakshmi Theater Opposite, Usha Complex, Kallakurichi, Tamil Nadu.',
+    '- Phone and WhatsApp: +91 99433 57378. Email: newindiaexperttailoring@gmail.com.',
+    '- Timings: Monday to Saturday, 9 AM to 9 PM. Sunday: call to confirm.',
+    '- Services: bespoke gents shirts, pants, safari suits, full suits, alterations, refitting and repairs.',
+    '- New fabric collection: Premium Linen, Pure Cotton, Cotton Printed (checks and stripes), Cotton Twill and Oxford, Linen-Cotton Blend, Formal Pant Cloth and Shirting.',
+    '- 450+ designs and 50+ styles available in the shop.',
+    '- Measurements are taken in the shop.',
+    '',
+    'RULES:',
+    '- Prices depend on the fabric and the design, so NEVER state a price. Ask them to call or WhatsApp for an exact quote.',
+    '- Delivery time depends on the garment and their date — tell them to call to confirm.',
+    '- Reply in the visitor language. If they write Tamil or Tanglish, answer in simple Tamil or Tanglish.',
+    '- Maximum 70 words, plain text with line breaks, no markdown headings, warm and simple.',
+    '- If the question is not about this shop, politely say you can only help with the shop and share the phone number.',
+    '- Never promise to book an order; invite them to call, WhatsApp or visit.'
+  ].join('\n');
+
+  var history = [];
+
+  function askAI(question) {
+    var messages = [{ role: 'system', content: SYSTEM_PROMPT }]
+      .concat(history.slice(-AI.maxHistory))
+      .concat([{ role: 'user', content: question }]);
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, AI.timeout);
+
+    var url, opts;
+    if (AI.useProxy) {
+      url = AI.proxyPath;
+      opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: messages })
+      };
+    } else {
+      url = AI.endpoint;
+      opts = {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + AI.key
+        },
+        body: JSON.stringify({
+          model: AI.model,
+          messages: messages,
+          temperature: 0.4,
+          max_tokens: 260
+        })
+      };
+    }
+    if (controller) opts.signal = controller.signal;
+
+    return fetch(url, opts)
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error('AI HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var text = AI.useProxy
+          ? (data.reply || '')
+          : (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+        text = String(text).trim();
+        if (!text) throw new Error('empty AI reply');
+        history.push({ role: 'user', content: question });
+        history.push({ role: 'assistant', content: text });
+        if (history.length > AI.maxHistory * 2) history = history.slice(-AI.maxHistory * 2);
+        return text;
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  /* model output is plain text: escape it, then keep line breaks + **bold** */
+  function formatAI(text) {
+    var safe = escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n{2,}/g, '<br><br>')
+      .replace(/\n/g, '<br>')
+      .replace(/(\+91[\s-]?99433[\s-]?57378)/g, '<a href="tel:' + SHOP.tel + '">$1</a>');
+    return safe;
+  }
+
   /* ---------------- knowledge base ---------------- */
   var KB = [
     {
@@ -242,7 +367,7 @@
     '</button>' +
     '<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Shop assistant" hidden>' +
       '<header class="chat-head">' +
-        '<img src="assets/images/logo.svg" alt="" width="34" height="34">' +
+        '<img src="assets/images/logo.png" alt="" width="34" height="53">' +
         '<div class="chat-title"><strong>New India Assistant</strong><span>Fabrics · Stitching · Timings</span></div>' +
         '<button class="chat-close" type="button" aria-label="Close chat">✕</button>' +
       '</header>' +
@@ -301,20 +426,40 @@
     return el;
   }
 
+  var DEFAULT_CHIPS = ['New fabrics', 'Prices', 'Timings', 'Location'];
+
   function handle(text) {
     var q = (text || input.value || '').trim();
     if (!q) return;
     input.value = '';
     addMsg(escapeHtml(q), 'user');
     setChips([]);
+
+    var local = answerFor(q);
+    var chips = local && local.chips ? local.chips : DEFAULT_CHIPS;
     var t = typing();
-    var result = answerFor(q);
-    var reply = result ? result.reply : FALLBACK;
-    var nextChips = result && result.chips ? result.chips : ['New fabrics', 'Timings', 'Prices', 'Location'];
+
+    function finish(html) {
+      if (t.parentNode) t.remove();
+      addMsg(html, 'bot');
+      setChips(chips);
+    }
+
+    // Model answers when a key/proxy is configured; the local engine is the
+    // instant, offline fallback (and the only answer for greetings/thanks).
+    var localFastPath = local && (local.id === 'greet' || local.id === 'thanks');
+
+    if (aiReady() && !localFastPath) {
+      askAI(q).then(function (out) {
+        finish(formatAI(out));
+      }).catch(function () {
+        finish(local ? local.reply : FALLBACK);
+      });
+      return;
+    }
+
     setTimeout(function () {
-      t.remove();
-      addMsg(reply, 'bot');
-      setChips(nextChips);
+      finish(local ? local.reply : FALLBACK);
     }, reduced ? 60 : 420);
   }
 
@@ -354,5 +499,5 @@
   });
 
   /* small hook so the matcher can be tested without a browser */
-  window.__shopChat = { answerFor: answerFor, KB: KB };
+  window.__shopChat = { answerFor: answerFor, KB: KB, AI: AI, askAI: askAI };
 })();

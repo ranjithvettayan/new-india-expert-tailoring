@@ -141,7 +141,11 @@ Visitor taps "Ask us"  →  panel opens with greeting + chips
 * Answers cover: new fabrics (linen, cotton, cotton printed, twill/oxford, blend, formal pant cloth),
   stitching & alterations, measurements, prices, timings, address/map, contact, designs, experience,
   delivery timing, booking, greetings and thanks.
-* Purely local: no API key, no network call, no cost. Off-topic questions (mobile, hotel, movies…) are declined.
+* Default mode is **purely local** (keyword engine): no network, no cost, off-topic questions declined.
+* If a key/proxy is configured in the `AI` block at the top of `chatbot.js`, the question goes to the model with a
+  **shop-only system prompt** (address, phone, timings, six fabrics, services, experience — never invents prices).
+  Any error/timeout falls back to the keyword answer, so the chat never dies.
+* To change model or key later: one block, no other code to touch. `useProxy: true` keeps the key on Netlify.
 * Accessible: `role="log"` + `aria-live="polite"`, `aria-expanded` on the launcher, Escape closes and returns focus,
   reduced-motion respected.
 

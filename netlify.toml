@@ -4,6 +4,10 @@
   publish = "."
   command = ""
 
+# Serverless function that keeps the OpenRouter key server-side
+[functions]
+  directory = "netlify/functions"
+
 # Pretty URLs: /fabrics.html -> /fabrics (Netlify serves this automatically)
 # Redirects for old "new project" URLs (if anyone bookmarked them)
 [[redirects]]

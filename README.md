@@ -20,7 +20,7 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 | **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
 | **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
 | **Brand** | 87×136 distorted gold thumbnail | New vector crest (`logo.svg`) — ink disc, gold double ring, N monogram + stitch diamond; crisp at every size, PNG fallback for icons |
-| **Assistant** | — | Client-side shop chatbot: answers fabrics, prices, timings, location, measurement & booking — 100% offline, no API key |
+| **Assistant** | — | Client-side shop chatbot: 16-intent keyword engine (no cost, works offline) **plus an optional AI model** — swap the key/model in one block at the top of the file |
 
 ---
 
@@ -36,13 +36,14 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 ├── 404.html              ← Friendly not-found page (noindex)
 ├── sitemap.xml           ← SEO: all 5 pages
 ├── robots.txt            ← SEO: allow all + sitemap URL
-├── netlify.toml          ← Netlify: publish root, redirects, security/cache headers
+├── netlify.toml          ← Netlify: publish root, functions dir, redirects, headers
+├── netlify/functions/ask.js ← Optional proxy so the OpenRouter key stays server-side
 ├── _redirects            ← Old "new project" URLs → new URLs (Netlify)
 ├── .nojekyll             ← GitHub Pages: serve files as-is (no Jekyll)
 ├── assets/
 │   ├── css/style.css     ← Single elegant design system (all pages)
 │   ├── js/app.js         ← Fixed, accessible vanilla JS (no libraries)
-│   ├── js/chatbot.js     ← Shop assistant (keyword engine, no API key, no network)
+│   ├── js/chatbot.js     ← Shop assistant: keyword engine + optional AI model (config at top)
 │   └── images/           ← Logo + all photos (renamed: no spaces/parens, typo fixed)
 ├── docs/UI-FLOW.md       ← Full UI flow + SEO flow + hosting flow diagrams
 └── new project/          ← OLD site (kept for reference — not linked anywhere)
@@ -149,48 +150,58 @@ requests, ETag, `Cache-Control: no-store` on HTML so edits show instantly, and a
 proper 404 that serves `404.html`). It replaces `python3 -m http.server`, which
 spams `BrokenPipeError` tracebacks and serves a generic 404.
 
-## Chatbot — what it is (and why there is no API key in it)
+## Chatbot — shop assistant (offline engine + optional AI model)
 
-`assets/js/chatbot.js` is a **fully client-side assistant**. It scores the visitor's question against 16 shop intents
-(fabrics, linen, cotton, printed, stitching, measurements, prices, timings, location, contact, designs, experience,
-delivery, booking, greeting, thanks), answers only about this shop, offers quick-reply chips, and politely declines
-off-topic questions. No network requests, no cost, nothing leaves the browser — so there is **nothing to abuse**.
+`assets/js/chatbot.js` powers the **"Ask us"** button. It has two layers:
 
-### Why the OpenRouter key is *not* in the code
-The site is public (GitHub Pages / Netlify). Any key pasted into `chatbot.js`, HTML or CSS is downloadable by anyone
-who opens DevTools, and it can be copied and billed to you within minutes.
+| Layer | What it does | Cost / network |
+|---|---|---|
+| **Keyword engine** (always on) | 16 shop intents — fabrics, linen, cotton, printed, stitching, measurements, prices, timings, location, contact, designs, experience, delivery, booking, greetings, thanks. Instant answers + quick-reply chips. Declines off-topic questions. | None — no request, works offline |
+| **AI model** (optional) | Sends the question + a shop-only system prompt to OpenRouter. Used when a key/proxy is configured; any failure silently falls back to the keyword engine. | Only when enabled |
 
-> ⚠️ **Rotate the key you shared in chat.** Open `openrouter.ai → Keys`, delete that key, create a new one. Treat a
-> key as burned the moment it is posted anywhere (chat, screenshot, WhatsApp, commit).
+### Turn the model on — edit ONE block
 
-### If you want LLM answers later (safe pattern)
-Keep the key on a server. With Netlify this is free and takes ~10 minutes:
+Open `assets/js/chatbot.js`, top of the file:
 
 ```js
-// netlify/functions/ask.js  — key lives in Netlify env vars, never in the HTML
-export default async (req) => {
-  const { q } = await req.json();
-  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.OPENROUTER_KEY}`,   // set in Netlify UI
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'openai/gpt-4o-mini',
-      messages: [
-        { role: 'system', content: 'You are the assistant for New India Expert Tailoring, Kallakurichi. Answer only about this shop: fabrics (linen, cotton, cotton printed, twill/oxford, blends, formal pant cloth), stitching, designs, timings (Mon-Sat 9AM-9PM), address (Usha Complex, opposite Mahalakshmi Theater, Puthu Veetu Santhu, Kallakurichi) and phone +91 99433 57378. If asked anything else, politely redirect.' },
-        { role: 'user', content: q }
-      ]
-    })
-  });
-  const data = await r.json();
-  return Response.json({ reply: data.choices[0].message.content });
+var AI = window.NEW_INDIA_AI || {
+  enabled: true,
+  endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+  model: 'meta-llama/llama-3.3-70b-instruct:free',   // ← swap anytime
+  key: '',                                            // ← paste your key here
+  useProxy: false,                                    // ← true = key stays on server
+  proxyPath: '/.netlify/functions/ask',
+  maxHistory: 6,
+  timeout: 20000
 };
 ```
 
-Then in `chatbot.js`, call `fetch('/.netlify/functions/ask', ...)` when `answerFor()` returns nothing.
-Netlify UI → Site settings → Environment variables → add `OPENROUTER_KEY`. The browser never sees it.
+* **`key`** — paste `sk-or-v1-...` and the AI answers go live on the next deploy.
+* **`model`** — any OpenRouter id. Free ones to try:
+  `meta-llama/llama-3.3-70b-instruct:free`, `deepseek/deepseek-r1:free`,
+  `google/gemma-3-27b-it:free`, `qwen/qwen3-8b:free`.
+  Model names change often — the current free list is at `openrouter.ai/models?max_price=0`.
+* **`useProxy: true`** — the browser calls `/.netlify/functions/ask` instead and the key lives in a
+  Netlify environment variable (already implemented in `netlify/functions/ask.js`). **This is the safe mode.**
+* The assistant is **restricted to this shop** by the system prompt: it knows the address, phone, timings,
+  the six fabrics, services, designs and experience — and it is told never to invent prices or promise bookings.
+
+### ⚠️ If you paste the key directly
+
+This file is downloaded by every visitor, so a key in `key:` can be read by anyone (View → Source, or DevTools).
+That is acceptable only for a **free/low-limit key you are ready to throw away**. Practical rules:
+
+1. Use a key with **no stored credit** and a **daily limit** (OpenRouter → Keys → set limit).
+2. If the chat suddenly fails, the key was probably rate-limited or revoked — rotate it.
+3. For a long-term public site use `useProxy: true` instead; the key never leaves Netlify.
+4. Any key that has been posted in chat, a screenshot or a commit should be treated as **leaked** → rotate it.
+
+### Proxy setup (5 minutes, free)
+
+1. Netlify → **Site configuration → Environment variables**:
+   `OPENROUTER_KEY = sk-or-v1-...` (and optionally `OPENROUTER_MODEL`).
+2. In `chatbot.js`: `useProxy: true`, `key: ''`.
+3. Deploy. Check `/.netlify/functions/ask` responds (it returns a JSON error until the env var exists).
 
 ## Credits & Notes
 - Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · Puthu Veetu Santhu, Mahalakshmi Theater Opp., Usha Complex, Kallakurichi.

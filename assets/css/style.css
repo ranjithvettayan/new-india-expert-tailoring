@@ -84,7 +84,8 @@ p{color:var(--muted)}
 .site-header.scrolled{box-shadow:var(--shadow-sm)}
 .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:76px}
 .brand{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
-.brand img,.brand-mark{width:46px;height:46px;border-radius:50%;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(28,26,23,.16))}
+/* owner's logo: portrait mark, shown whole (no circular crop) */
+.brand img,.brand-mark{height:46px;width:auto;max-width:46px;object-fit:contain;flex-shrink:0;border-radius:8px;border:1px solid var(--line);background:#fff;padding:1px;filter:drop-shadow(0 2px 6px rgba(28,26,23,.14))}
 .brand-text{line-height:1.1}
 .brand-text strong{font-family:var(--serif);font-size:1.15rem;display:block;letter-spacing:.01em}
 .brand-text span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark)}
@@ -340,7 +341,7 @@ tr:nth-child(even) td{background:var(--ivory)}
 .chat-panel[hidden]{display:none}
 
 .chat-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--dark);color:#fff}
-.chat-head img{border-radius:50%;flex-shrink:0}
+.chat-head img{border-radius:6px;flex-shrink:0;height:34px;width:auto;max-width:34px;object-fit:contain;background:#fff;padding:1px}
 .chat-title{flex:1;line-height:1.2}
 .chat-title strong{display:block;font-family:var(--serif);font-size:1.02rem;color:#fff;letter-spacing:.01em}
 .chat-title span{font-size:.72rem;letter-spacing:.06em;color:#C7BBA6}

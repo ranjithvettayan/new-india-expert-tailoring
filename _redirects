@@ -1,0 +1,6 @@
+# Old "new project" folder URLs -> new root URLs (Netlify + GitHub Pages fallback note)
+# Netlify reads this file automatically. GitHub Pages ignores it, so canonical tags handle SEO there.
+/new%20project/index.html  /  301
+/new%20project/about.html  /about.html  301
+/new%20project/designs.html  /designs.html  301
+/new%20project/contact.html  /contact.html  301

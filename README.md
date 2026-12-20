@@ -1,0 +1,141 @@
+# New India Expert Tailoring — Upgraded Website
+
+Elegant boutique redesign + full SEO + new **Gents Fabrics launch** (Linen, Pure Cotton, Cotton Printed & more).
+Built on a **separate branch** — `main` is untouched. Old site files remain in `new project/` for reference; the new site lives at the **repo root** so it works cleanly on both GitHub Pages and Netlify.
+
+> **Branch:** `arena/313f1a98-new-india-expert-tailoring` · **Base:** `main @ ae6191e`
+
+---
+
+## What's New in This Upgrade
+
+| Area | Before | Now |
+|---|---|---|
+| **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, Fraunces + Manrope, rounded cards, generous whitespace |
+| **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 5 pages at root: Home, **Fabrics (NEW)**, Designs, About, Contact + 404 |
+| **New Launch** | — | Dedicated **Fabrics page**: Premium Linen, Pure Cotton, Cotton Printed, Cotton Twill/Oxford, Linen–Cotton Blend, Formal Pant Cloth — with filters + comparison table |
+| **SEO** | Only `<title>`, no meta description, no sitemap, no schema | Full SEO: meta/OG/Twitter, canonical, geo tags, JSON-LD (Store + FAQ + Products), `sitemap.xml`, `robots.txt`, semantic HTML, alt text, breadcrumbs |
+| **Bugs fixed** | `windows` typo, `querySelectionAll`, undefined `dots`, broken FAQ/menu JS | Rewritten `assets/js/app.js` — accessible accordion, mobile menu, filters, counters, reveal animations |
+| **Performance** | 4 MB preloader GIF, Swiper + Matomo + Unicons on every page | No heavy libs, CSS preloader, lazy images, deferred JS, preconnected fonts |
+| **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
+| **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
+
+---
+
+## Project Structure
+
+```
+.
+├── index.html            ← Home (hero, fabrics preview, craft, designs, process, owner, FAQ, CTA)
+├── fabrics.html          ← NEW: Gents fabrics launch (filters + comparison table)
+├── designs.html          ← 450+ designs gallery (filterable)
+├── about.html            ← Story, achievements, owner, values
+├── contact.html          ← Details + Formspree form + Google Map
+├── 404.html              ← Friendly not-found page (noindex)
+├── sitemap.xml           ← SEO: all 5 pages
+├── robots.txt            ← SEO: allow all + sitemap URL
+├── netlify.toml          ← Netlify: publish root, redirects, security/cache headers
+├── _redirects            ← Old "new project" URLs → new URLs (Netlify)
+├── .nojekyll             ← GitHub Pages: serve files as-is (no Jekyll)
+├── assets/
+│   ├── css/style.css     ← Single elegant design system (all pages)
+│   ├── js/app.js         ← Fixed, accessible vanilla JS (no libraries)
+│   └── images/           ← Logo + all photos (renamed: no spaces/parens, typo fixed)
+├── docs/UI-FLOW.md       ← Full UI flow + SEO flow + hosting flow diagrams
+└── new project/          ← OLD site (kept for reference — not linked anywhere)
+```
+
+---
+
+## UI Flow (summary — full diagram in `docs/UI-FLOW.md`)
+
+```
+Home → Hero [Explore New Fabrics] → Fabrics preview (6 cards) → Craft → Designs preview
+     → How It Works (Measure → Fabric → Stitch → Deliver) → Owner → FAQ → CTA
+       ├─ Fabrics page: filter (All/Shirt/Pant/Linen/Cotton/Printed) → compare table → Enquire
+       ├─ Designs page: filter (All/Shirt/Pant/Suit) → gallery → Choose Fabric → Book Measurement
+       ├─ About page: story → stats → owner → values
+       └─ Contact page: details + form (fabric dropdown) + map + WhatsApp
+Every page: Announcement bar → Header (Call + Book Measurement) → Footer → WhatsApp 💬 → Back-to-top
+```
+
+---
+
+## SEO — How It's Set Up (and How to Keep It Good)
+
+Everything below is **already implemented** in this branch. You only need to do the Search Console steps once.
+
+### ✅ Already done in code
+- **Unique title + meta description per page** (keyword-rich: "tailor in Kallakurichi", "linen fabric gents", "cotton printed shirt fabric"…).
+- **Canonical URL** on every page (currently the GitHub Pages URL — update when you move domains, see below).
+- **Open Graph + Twitter cards** (nice WhatsApp/Facebook sharing previews).
+- **Geo tags** (`IN-TN`, Kallakurichi) + **JSON-LD structured data**: `ClothingStore` (address, phone, hours, owner), `FAQPage`, `ItemList` (fabrics), `ContactPage`.
+- **`sitemap.xml`** (5 pages) + **`robots.txt`** pointing to it.
+- **Semantic HTML**: one `<h1>` per page, `<header>/<main>/<footer>`, descriptive `alt` text, `width/height` on images (no layout shift), lazy-loading below the fold.
+- **Internal linking**: every page links to Fabrics (launch keywords) and Contact (conversion).
+- **Performance & accessibility**: deferred JS, preconnected fonts, skip-link, focus rings, `aria-expanded` on menus/accordions, `prefers-reduced-motion` support.
+- **404 page** with `noindex` so Google doesn't index errors.
+
+### 📋 Do these once (free, 10 minutes)
+1. Go to **Google Search Console** (search.google.com/search-console) → Add property → enter your live URL.
+2. **Sitemaps** → paste `sitemap.xml` → Submit.
+3. **URL Inspection** → paste each page URL → *Request Indexing*.
+4. Create/claim your **Google Business Profile** (business.google.com) — search "tailor near me in Kallakurichi" is won here. Use the exact same name, address (72B, Salem Main Road), phone and hours as on the website.
+5. Share the site on WhatsApp/Instagram/Facebook — OG tags make the preview look professional automatically.
+
+### ✏️ When you edit content, keep SEO strong
+- Keep titles under ~60 characters, descriptions 150–160 characters, unique per page.
+- Add `alt="..."` to every new image (describe what it shows + include a keyword naturally).
+- Add new pages to `sitemap.xml` and link them from the nav/footer.
+- Update `<lastmod>` in `sitemap.xml` when you change a page.
+
+---
+
+## Hosting — GitHub Pages vs Netlify (both FREE)
+
+### GitHub Pages (what you have now)
+- ✅ Free, automatic HTTPS, custom domain supported, deploys on every push.
+- ❌ No custom headers (no security/cache control), no redirects (except via meta tags), no forms, no deploy previews, no analytics, 1 GB site limit, slower CDN than Netlify.
+- **This upgrade works on GitHub Pages as-is**: repo root is the site root. Settings → Pages → *Deploy from a branch* → select this branch (or merge to `main`) → folder `/ (root)`.
+
+### Netlify (recommended for a business site — free tier)
+- ✅ Everything GitHub Pages has, **plus**: security + cache headers, real redirects, built-in forms, deploy previews (every branch gets a preview URL), analytics, A/B testing, faster global CDN, 100 GB bandwidth/month free, 300 build minutes/month free.
+- ❌ Slightly more setup (one-time, ~5 minutes). Still free for a site this size.
+
+### How to move to Netlify (step by step)
+1. Go to [netlify.com](https://www.netlify.com) → sign up free → **Add new site → Import an existing project → GitHub** → pick this repo.
+2. Build settings: **Build command:** *(leave empty)* · **Publish directory:** `.` → **Deploy site**.
+3. Netlify gives you a URL like `new-india-tailoring.netlify.app`. Test all 5 pages + mobile.
+4. (Optional) Add a custom domain: Netlify → Domain settings → add your domain → it provisions free HTTPS automatically.
+5. **Update the domain in code** (important for SEO): in all 5 HTML files + `sitemap.xml` + `robots.txt`, replace `https://ranjithvettayan.github.io/new-india-expert-tailoring` with your new domain. Commit & push — both Netlify and GitHub Pages update automatically.
+6. Re-submit `sitemap.xml` in Google Search Console with the new domain.
+7. Keep GitHub Pages enabled as a backup (or disable it to avoid duplicate-content — if you keep both live, the canonical tags already point to one URL, so it's safe).
+
+> **Tip:** You don't have to choose forever. Run Netlify as the main site and GitHub Pages as backup — the `netlify.toml` redirects also handle old `new project/` URLs.
+
+---
+
+## How to Update the Site
+
+| Task | Where to edit |
+|---|---|
+| Add/change a fabric | `fabrics.html` (card) + homepage preview card in `index.html` |
+| Add a design photo | Drop image in `assets/images/`, add a `.gallery-item` in `designs.html` |
+| Change phone/email/address | Search-replace across all 5 HTML files (footer + contact page) |
+| Change opening hours | Footer + `contact.html` + JSON-LD in `index.html` |
+| Add a FAQ | Copy a `.faq-item` block in `index.html` (and JSON-LD FAQ if it's important) |
+| Change colours/fonts | `assets/css/style.css` → `:root` variables at the top |
+| Add a new page | Copy any HTML file, update title/meta/canonical/nav, add to `sitemap.xml` |
+
+---
+
+## Local Preview
+
+No build step needed. Either:
+- Open `index.html` directly in a browser, **or**
+- Run a local server: `python3 -m http.server 8000` → open `http://localhost:8000`
+
+## Credits & Notes
+- Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · 72B, Salem Main Road, Kallakurichi.
+- Contact form uses your existing **Formspree** endpoint (`xyyabeok`) — keep it, or switch to Netlify Forms later (free, no third party).
+- Old `new project/` folder is kept untouched for reference. New canonical URLs point to the root pages, so search engines will consolidate ranking there.

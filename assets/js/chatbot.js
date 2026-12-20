@@ -52,7 +52,12 @@
     enabled: true,
     endpoint: 'https://openrouter.ai/api/v1/chat/completions',
     model: 'meta-llama/llama-3.3-70b-instruct:free',
-    key: '',                 // <-- paste your key here (or use useProxy)
+    // OpenRouter key. Leave '' to run the free keyword engine only.
+    // GitHub blocks commits that contain provider keys (secret scanning), and a key
+    // in this public file is readable by every visitor. Recommended: keep the key in a
+    // Netlify environment variable and set useProxy: true below.
+    // For local testing only, paste the key here and do not push it.
+    key: '',
     useProxy: false,
     proxyPath: '/.netlify/functions/ask',
     maxHistory: 6,
@@ -427,6 +432,7 @@
   }
 
   var DEFAULT_CHIPS = ['New fabrics', 'Prices', 'Timings', 'Location'];
+  var aiFailures = 0;
 
   function handle(text) {
     var q = (text || input.value || '').trim();
@@ -451,8 +457,11 @@
 
     if (aiReady() && !localFastPath) {
       askAI(q).then(function (out) {
+        aiFailures = 0;
         finish(formatAI(out));
       }).catch(function () {
+        aiFailures++;
+        if (aiFailures >= 2) AI.enabled = false;   // dead/limited key: stay on the local engine
         finish(local ? local.reply : FALLBACK);
       });
       return;

@@ -155,4 +155,56 @@
       }
     });
   }
+
+  /* ---------- Light / dark theme ---------- */
+  (function themeToggle() {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var altBtns = document.querySelectorAll('[data-theme-toggle]');
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!btn && !altBtns.length) return;
+
+    function current() {
+      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function paint() {
+      var dark = current() === 'dark';
+      if (btn) {
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      if (meta) meta.setAttribute('content', dark ? '#0E0C0A' : '#FAF7F1');
+      altBtns.forEach(function (b) {
+        b.textContent = dark ? '☀️ Light mode' : '🌙 Dark mode';
+      });
+    }
+
+    function set(mode) {
+      root.setAttribute('data-theme', mode);
+      try { localStorage.setItem('nit-theme', mode); } catch (e) {}
+      paint();
+    }
+
+    function toggle() { set(current() === 'dark' ? 'light' : 'dark'); }
+
+    if (btn) btn.addEventListener('click', toggle);
+    altBtns.forEach(function (b) { b.addEventListener('click', toggle); });
+
+    /* follow the OS only while the visitor has not chosen manually */
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('nit-theme'); } catch (err) {}
+        if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); paint(); }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    paint();
+  })();
+
 })();

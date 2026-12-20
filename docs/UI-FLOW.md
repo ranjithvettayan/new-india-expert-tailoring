@@ -114,6 +114,7 @@ Friendly message + *Back to Home* / *See New Fabrics*. `noindex` so Google ignor
 | Preloader | Thin gold bar animation, hides on load (2.5s fallback) — no heavy GIF |
 | WhatsApp 💬 | Opens `wa.me/919943357378` with pre-filled enquiry text |
 | Ask us 💬 (chat) | Opens the shop assistant panel; quick-reply chips; Escape closes |
+| ☀️ / 🌙 theme | Swaps every colour token, saves the choice, updates `theme-color`; also in the mobile menu |
 
 ## 5. Design System (elegant boutique look)
 
@@ -149,7 +150,19 @@ Visitor taps "Ask us"  →  panel opens with greeting + chips
 * Accessible: `role="log"` + `aria-live="polite"`, `aria-expanded` on the launcher, Escape closes and returns focus,
   reduced-motion respected.
 
-## 7. SEO Flow (how Google finds & ranks the site)
+## 7. Theme Flow (light ⇄ dark)
+
+```
+First visit   → inline script reads localStorage('nit-theme')
+                 ├─ saved value  → use it
+                 └─ nothing saved → follow prefers-color-scheme (OS)
+Paint         → html[data-theme] picks the palette before CSS renders (no flash)
+Toggle        → sun/moon button (header) or "Light / Dark mode" (mobile menu)
+                 └─ data-theme swaps, localStorage saves, theme-color updates,
+                    aria-pressed + label update; OS changes are ignored once chosen
+```
+
+## 8. SEO Flow (how Google finds & ranks the site)
 
 ```
 Crawl:  robots.txt → sitemap.xml (5 URLs) → each page
@@ -164,7 +177,7 @@ Rank:   Unique title + meta description per page
 Submit: Google Search Console → Sitemaps → paste sitemap.xml URL → Request Indexing
 ```
 
-## 8. Hosting Flow (GitHub Pages vs Netlify — both free)
+## 9. Hosting Flow (GitHub Pages vs Netlify — both free)
 
 ```
 Option A — GitHub Pages (current, keep as backup)

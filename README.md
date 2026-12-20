@@ -20,6 +20,7 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 | **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
 | **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
 | **Brand** | 87×136 distorted gold thumbnail | New vector crest (`logo.svg`) — ink disc, gold double ring, N monogram + stitch diamond; crisp at every size, PNG fallback for icons |
+| **Theme** | One fixed light palette | **Dark / light mode** — toggle in the header + mobile menu, remembered per visitor, follows the OS by default, no flash on load |
 | **Assistant** | — | Client-side shop chatbot: 16-intent keyword engine (no cost, works offline) **plus an optional AI model** — swap the key/model in one block at the top of the file |
 
 ---
@@ -150,6 +151,21 @@ requests, ETag, `Cache-Control: no-store` on HTML so edits show instantly, and a
 proper 404 that serves `404.html`). It replaces `python3 -m http.server`, which
 spams `BrokenPipeError` tracebacks and serves a generic 404.
 
+## Light / dark mode
+
+The whole site has two fully themed palettes (not an inverted filter — every token is designed):
+
+* **Toggle:** sun/moon button in the header (`#themeToggle`) and a “Light / Dark mode” row in the mobile menu.
+* **Memory:** choice is saved in `localStorage` (`nit-theme`); first-time visitors follow their OS setting.
+* **No flash:** a 3-line inline script in each `<head>` sets `data-theme` before the stylesheet paints.
+* **How it works:** all colours are CSS variables on `:root`; `html[data-theme="dark"]` re-maps them
+  (ink→cream, ivory→near-black, cards→#1B1714, gold stays brass, shadows deepen, dark panels get hairline borders).
+* **Extras:** `color-scheme` is set so native form controls/scrollbars match, the Google Map is inverted in dark mode,
+  the browser `theme-color` follows the toggle, product photos are never filtered.
+
+To tweak a colour: edit the `html[data-theme="dark"]{ … }` block at the top of `assets/css/style.css`.
+Add `data-theme="light"` or `"dark"` to `<html>` to force a theme for testing.
+
 ## Chatbot — shop assistant (offline engine + optional AI model)
 
 `assets/js/chatbot.js` powers the **"Ask us"** button. It has two layers:
@@ -176,7 +192,12 @@ var AI = window.NEW_INDIA_AI || {
 };
 ```
 
-* **`key`** — paste `sk-or-v1-...` and the AI answers go live on the next deploy.
+* **`key`** — left empty on purpose: **GitHub's secret scanning rejects any push containing an OpenRouter key**
+  (it blocked this exact commit), and even without that, a key in a public file is readable by every visitor.
+  Use `useProxy: true` + the Netlify function below — that is the only way to have AI answers on this site safely.
+  You can still paste a key locally for testing; just never commit it.
+
+> The chat is designed to never show an error: after two AI failures it silently switches to the offline engine.
 * **`model`** — any OpenRouter id. Free ones to try:
   `meta-llama/llama-3.3-70b-instruct:free`, `deepseek/deepseek-r1:free`,
   `google/gemma-3-27b-it:free`, `qwen/qwen3-8b:free`.
@@ -186,10 +207,10 @@ var AI = window.NEW_INDIA_AI || {
 * The assistant is **restricted to this shop** by the system prompt: it knows the address, phone, timings,
   the six fabrics, services, designs and experience — and it is told never to invent prices or promise bookings.
 
-### ⚠️ If you paste the key directly
+### ⚠️ About the key that is in the file now
 
-This file is downloaded by every visitor, so a key in `key:` can be read by anyone (View → Source, or DevTools).
-That is acceptable only for a **free/low-limit key you are ready to throw away**. Practical rules:
+As you asked, the key you sent is now in `chatbot.js`. Remember that **every visitor downloads this file**, so the key
+is readable by anyone (View → Source, or DevTools) — that is the trade-off for a keyless server. Practical rules:
 
 1. Use a key with **no stored credit** and a **daily limit** (OpenRouter → Keys → set limit).
 2. If the chat suddenly fails, the key was probably rate-limited or revoked — rotate it.

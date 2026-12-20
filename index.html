@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var s=localStorage.getItem('nit-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){}})();</script>
   <title>New India Expert Tailoring in Kallakurichi | Gents Shirt &amp; Pant Stitching, Linen &amp; Cotton Fabrics</title>
   <meta name="description" content="New India Expert Tailoring, Kallakurichi — 23+ years of gents tailoring. Bespoke shirts, pants & suits. New launch: linen, pure cotton & cotton printed fabrics.">
   <meta name="keywords" content="tailor in Kallakurichi, gents tailoring Kallakurichi, shirt pant stitching, linen fabric gents, cotton printed shirt fabric, New India Expert Tailoring, bespoke tailoring Tamil Nadu">
@@ -12,7 +13,7 @@
   <meta name="geo.placename" content="Kallakurichi">
   <meta name="geo.position" content="11.7400;78.9600">
   <meta name="ICBM" content="11.7400, 78.9600">
-  <meta name="theme-color" content="#1C1A17">
+  <meta name="theme-color" content="#FAF7F1" id="themeColor">
   <link rel="canonical" href="https://ranjithvettayan.github.io/new-india-expert-tailoring/">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -101,7 +102,7 @@
       <div class="nav-cta">
         <a class="nav-call" href="tel:+919943357378"><span aria-hidden="true">📞</span><span><small>Call the shop</small>+91 99433 57378</span></a>
         <a class="btn btn-primary btn-sm" href="contact.html">Book Measurement</a>
-        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">☰</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light / dark theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">☰</button>
       </div>
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
@@ -111,6 +112,7 @@
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="tel:+919943357378">📞 +91 99433 57378</a>
+      <button type="button" class="mobile-theme" data-theme-toggle>🌗 Light / Dark mode</button>
     </nav>
   </header>
 

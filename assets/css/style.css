@@ -527,11 +527,12 @@ html[data-theme="dark"] footer{border-top:1px solid var(--line)}
 .footer-brand .brand-text{border-left-color:rgba(255,255,255,.18)}
 .footer-brand .brand-text span{color:var(--gold)}
 .footer-brand p{font-size:.9rem;line-height:1.65;margin-top:.9rem;max-width:34ch;color:#BFB3A0}
+.footer-grid li,.footer-grid p{overflow-wrap:anywhere}
 footer h4{
   font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
   color:#fff;margin-bottom:1rem;
 }
-footer a{font-size:.9rem;color:#CFC4AE;transition:color var(--dur) var(--ease)}
+footer a{font-size:.9rem;color:#CFC4AE;transition:color var(--dur) var(--ease);overflow-wrap:anywhere}
 footer a:hover{color:var(--gold)}
 footer li + li{margin-top:.55rem}
 .footer-bottom{

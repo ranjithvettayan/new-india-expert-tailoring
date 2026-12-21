@@ -5,7 +5,46 @@ This file covers both, plus how to hand a preview link to someone else.
 
 ---
 
-## 1. The problem right now: the public link is dead
+## 0. Netlify — the route to take now
+
+Netlify takes this repo as it is: no build command, no framework, publish directory `/`.
+
+**Fastest (drag and drop, no account linking):**
+1. https://app.netlify.com/drop
+2. Drag the unzipped `new-india-website` folder onto the page
+3. You get a live URL immediately (`https://<name>.netlify.app`)
+
+**Better (connected to GitHub, redeploys on every push):**
+1. https://app.netlify.com → **Add new site** → **Import an existing project**
+2. **GitHub** → pick `ranjithvettayan/new-india-expert-tailoring`
+3. Branch to deploy: **`main`** (or this branch, to preview first)
+4. Build command: *(leave empty)* · Publish directory: **`.`** · **Deploy**
+5. Site settings → **Change site name** → e.g. `newindiatailoring` → `https://newindiatailoring.netlify.app`
+
+`netlify.toml` is already in the repo: publish root, security headers, cache rules,
+301s from the old `new project/` URLs, and the optional chatbot proxy function.
+
+### After the site has its final URL
+
+Google needs one canonical address, and it must match the site everywhere:
+
+```bash
+python3 tools/set-site-url.py https://newindiatailoring.netlify.app
+git commit -am "point canonical + sitemap at the live domain" && git push
+```
+
+That one command rewrites `canonical`, `og:url`, `og:image`, `twitter:image`, the
+JSON-LD URLs, `sitemap.xml` and `robots.txt`. Do it **once**, after you know the
+domain — mixed canonicals are worse than a slow domain change.
+
+### Custom domain (optional, ~₹700–900/year for a .in)
+
+Netlify → **Domain settings** → **Add a domain** → follow the DNS steps. HTTPS is
+automatic and free. When the custom domain works, run `set-site-url.py` again with it.
+
+---
+
+## 1. GitHub Pages — currently broken
 
 `https://ranjithvettayan.github.io/new-india-expert-tailoring/` returns an error.
 

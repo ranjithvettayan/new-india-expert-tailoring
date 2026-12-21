@@ -230,3 +230,5 @@ is readable by anyone (View → Source, or DevTools) — that is the trade-off f
 - Owner: **C. Ravichandhiran** (30 years experience) · Shop since 2002 (23+ years) · Puthu Veetu Santhu, Mahalakshmi Theater Opp., Usha Complex, Kallakurichi.
 - Contact form uses your existing **Formspree** endpoint (`xyyabeok`) — keep it, or switch to Netlify Forms later (free, no third party).
 - Old `new project/` folder is kept untouched for reference. New canonical URLs point to the root pages, so search engines will consolidate ranking there.
+
+| `docs/DEPLOY.md` | Hosting, Pages fix, Cloudflare Pages setup |

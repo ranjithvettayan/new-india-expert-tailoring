@@ -1,27 +1,67 @@
-# New India Expert Tailoring — Upgraded Website
+# New India Expert Tailoring — Website
 
-Elegant boutique redesign + full SEO + new **Gents Fabrics launch** (Linen, Pure Cotton, Cotton Printed & more).
-Built on a **separate branch** — `main` is untouched. Old site files remain in `new project/` for reference; the new site lives at the **repo root** so it works cleanly on both GitHub Pages and Netlify.
+Bespoke gents tailoring site for the shop in Kallakurichi: home, fabrics launch,
+designs gallery, about, contact and shop info.
+Static HTML + CSS + vanilla JS — no build step, no dependencies, no framework.
 
 > **Branch:** `arena/313f1a98-new-india-expert-tailoring` · **Base:** `main @ ae6191e`
 
+## View it locally
+
+The site needs a tiny static server (opening the files directly will not load the
+CSS reliably). Any one of these works:
+
+```bash
+# macOS / Linux
+./start.sh                  # http://localhost:8000
+./start.sh 8080             # any other port
+
+# Windows
+start.bat                   # double-click it, or run it from cmd
+
+# or, plainly
+python3 serve.py            # http://localhost:8000
+```
+
+Then open **http://localhost:8000** in a browser. Resize the window or use the
+phone emulation in DevTools to check the mobile layout. Stop with `Ctrl+C`.
+
+`serve.py` is a zero-dependency Python 3 server (gzip, HTTP/1.1 keep-alive, range
+requests, MIME types, clean 404). Python 3.8+ is the only requirement.
+
+### Show it to someone outside your computer
+
+Run the site locally, then in a **second terminal** expose it:
+
+```bash
+cloudflared tunnel --url http://localhost:8000
+```
+
+Cloudflare prints a `https://<random-words>.trycloudflare.com` link — that is a
+public link to the site while both commands keep running. (A tunnel pointed at
+anything else, such as a code editor, will show that editor instead of the site.)
+
+For a permanent link see **[docs/DEPLOY.md](docs/DEPLOY.md)** — Cloudflare Pages or
+GitHub Pages, both free.
+
+---
 ---
 
 ## What's New in This Upgrade
 
 | Area | Before | Now |
 |---|---|---|
-| **Images** | Celebrity/Instagram photos pulled into the design gallery | All borrowed photos removed — owner's own photos + original woven-swatch artwork |
+| **Images** | Celebrity/Instagram photos pulled into the design gallery | Borrowed photos removed. Original studio photography generated for the shop: 6 fabric close-ups, 12 garment shots, studio models — no stock or celebrity licensing, no real people who are not the shop's own |
 | **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, **Bodoni Moda + Jost**, new gold crest logo, rounded cards, generous whitespace |
-| **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 5 pages at root: Home, **Fabrics (NEW)**, Designs, About, Contact + 404 |
+| **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 7 pages at root: Home, **Fabrics**, Designs, About, Contact, **Shop Info** (privacy/terms/refunds/care) + 404 |
 | **New Launch** | — | Dedicated **Fabrics page**: Premium Linen, Pure Cotton, Cotton Printed, Cotton Twill/Oxford, Linen–Cotton Blend, Formal Pant Cloth — with filters + comparison table |
 | **SEO** | Only `<title>`, no meta description, no sitemap, no schema | Full SEO: meta/OG/Twitter, canonical, geo tags, JSON-LD (Store + FAQ + Products), `sitemap.xml`, `robots.txt`, semantic HTML, alt text, breadcrumbs |
 | **Bugs fixed** | `windows` typo, `querySelectionAll`, undefined `dots`, broken FAQ/menu JS | Rewritten `assets/js/app.js` — accessible accordion, mobile menu, filters, counters, reveal animations |
 | **Performance** | 4 MB preloader GIF, Swiper + Matomo + Unicons on every page | No heavy libs, CSS preloader, lazy images, deferred JS, preconnected fonts |
 | **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
 | **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
-| **Brand** | 87×136 distorted gold thumbnail | New vector crest (`logo.svg`) — ink disc, gold double ring, N monogram + stitch diamond; crisp at every size, PNG fallback for icons |
-| **Theme** | One fixed light palette | **Dark / light mode** — toggle in the header + mobile menu, remembered per visitor, follows the OS by default, no flash on load |
+| **Brand** | 87×136 pixelated gold thumbnail | The owner's own mark, re-cut at 3× with a contrast lift, in a charcoal plate with a gold hairline; proper favicon set (32 / 180 / 192 / 512) + `site.webmanifest` |
+| **Theme** | One fixed light palette | **Dark / light mode** — toggle in the header and mobile menu, remembered per visitor, no flash on load (ivory by default) |
 | **Assistant** | — | Client-side shop chatbot: 16-intent keyword engine (no cost, works offline) **plus an optional AI model** — swap the key/model in one block at the top of the file |
 
 ---
@@ -35,7 +75,10 @@ Built on a **separate branch** — `main` is untouched. Old site files remain in
 ├── designs.html          ← 450+ designs gallery (filterable)
 ├── about.html            ← Story, achievements, owner, values
 ├── contact.html          ← Details + Formspree form + Google Map
+├── shop-info.html        ← Privacy, stitching terms, alterations & refunds, fabric care
 ├── 404.html              ← Friendly not-found page (noindex)
+├── start.sh / start.bat   ← One-click local server
+├── _headers              ← Cache + security headers (Cloudflare Pages / Netlify)
 ├── sitemap.xml           ← SEO: all 5 pages
 ├── robots.txt            ← SEO: allow all + sitemap URL
 ├── netlify.toml          ← Netlify: publish root, functions dir, redirects, headers

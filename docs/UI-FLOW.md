@@ -119,7 +119,7 @@ Friendly message + *Back to Home* / *See New Fabrics*. `noindex` so Google ignor
 ## 5. Design System (elegant boutique look)
 
 - **Palette:** Ivory `#FAF7F1` background · Ink `#1C1A17` text/dark sections · Brass gold `#B9975B` accents · Soft gold `#F3EAD9` highlights.
-- **Type:** *Bodoni Moda* (high-contrast editorial serif for headings) + *Jost* (geometric sans for body).
+- **Type:** *Marcellus* (engraved Roman serif, headings) + *Manrope* (humanist sans, body and UI). Single-weight serif, so headings carry size and spacing rather than bold.
 - **Logo:** new vector crest — ink disc, gold double ring, *N* monogram and a stitch-diamond; `logo.svg` (scales to any size) with a PNG fallback for icons.
 - **Shape:** 20px rounded cards, pill buttons, soft shadows — premium tailor feel (replaces the old dark-purple theme).
 - **Floating stack (bottom-right, low→high):** WhatsApp 💬 (20px) → Ask-us chatbot (88px) → back-to-top (152px).

@@ -55,8 +55,8 @@
   --pill-fg:#FFFFFF;
   --header-bg:rgba(250,247,241,.86);
 
-  --serif:'Bodoni Moda','Playfair Display',Georgia,'Times New Roman',serif;
-  --sans:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Marcellus','Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 
 /* ---------- dark theme ---------- */
@@ -128,13 +128,13 @@ section{padding-block:var(--sp)}
 /* ---------- type ---------- */
 h1,h2,h3,h4{
   font-family:var(--serif);
-  font-weight:500;
+  font-weight:400;
   line-height:1.12;
-  letter-spacing:-.02em;
+  letter-spacing:0;
   color:var(--ink);
   text-wrap:balance;
 }
-h1{font-size:clamp(2.3rem,1.45rem + 3vw,3.5rem);font-weight:600;line-height:1.06}
+h1{font-size:clamp(2.15rem,1.4rem + 2.8vw,3.35rem);font-weight:400;line-height:1.1}
 h2{font-size:clamp(1.8rem,1.35rem + 1.6vw,2.45rem)}
 h3{font-size:clamp(1.12rem,1.02rem + .35vw,1.28rem);letter-spacing:-.012em}
 h4{font-size:1.02rem;letter-spacing:-.005em}
@@ -209,7 +209,7 @@ html[data-theme="dark"] .btn-light:hover{background:#D9BD85}
 .brand-text{line-height:1;padding-left:.75rem;border-left:1px solid var(--line);min-width:0}
 .brand-text strong{
   display:block;font-family:var(--serif);font-weight:600;
-  font-size:1.12rem;letter-spacing:.005em;color:var(--ink);
+  font-size:1.14rem;letter-spacing:.01em;color:var(--ink);
 }
 .brand-text span{
   display:block;margin-top:.42rem;
@@ -320,7 +320,7 @@ html[data-theme="dark"] .theme-toggle:hover{transform:rotate(14deg)}
 }
 .hero-proof > div{padding-right:clamp(1.25rem,3vw,2.25rem);margin-right:clamp(1.25rem,3vw,2.25rem);border-right:1px solid var(--line)}
 .hero-proof > div:last-child{border-right:0;margin-right:0;padding-right:0}
-.hero-proof strong{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+.hero-proof strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:400;line-height:1;letter-spacing:0}
 .hero-proof span{display:block;margin-top:.4rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 .hero-media{position:relative}
@@ -350,7 +350,7 @@ html[data-theme="dark"] .hero-badge{background:rgba(26,22,19,.92);border-color:v
 .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding-block:1.15rem}
 .trust-grid > div{padding-inline:clamp(.5rem,1.5vw,1.4rem);text-align:center;border-left:1px solid var(--line)}
 .trust-grid > div:first-child{border-left:0}
-.trust-grid strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink)}
+.trust-grid strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--ink)}
 .trust-grid span{display:block;margin-top:.2rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* ---------- shared card ---------- */
@@ -468,7 +468,7 @@ html[data-theme="dark"] .ic{color:var(--gold)}
 .faq-q{
   display:flex;align-items:center;justify-content:space-between;gap:1.2rem;width:100%;
   padding:1.25rem .25rem;text-align:left;
-  font-family:var(--serif);font-size:clamp(1rem,.97rem + .2vw,1.12rem);font-weight:500;color:var(--ink);
+  font-family:var(--serif);font-size:clamp(1.02rem,.98rem + .2vw,1.15rem);font-weight:400;color:var(--ink);
   letter-spacing:-.01em;
 }
 .faq-q .plus{
@@ -537,7 +537,7 @@ footer li + li{margin-top:.55rem}
 /* ---------- filter bar ---------- */
 .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
 .filter-btn{
-  padding:.55rem 1.15rem;border-radius:var(--r-pill);
+  min-height:40px;padding:.55rem 1.15rem;border-radius:var(--r-pill);
   background:var(--card);border:1px solid var(--line-2);
   font-size:.84rem;font-weight:700;color:var(--charcoal);
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
@@ -566,7 +566,7 @@ footer li + li{margin-top:.55rem}
 .style-card{overflow:hidden}
 .style-card img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center 12%}
 .style-card figcaption{padding:1rem 1.15rem 1.25rem}
-.style-card figcaption strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink)}
+.style-card figcaption strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--ink)}
 .style-card figcaption span{display:block;margin-top:.3rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
 .img-note{max-width:60ch;margin-top:1.35rem;font-size:.8rem;line-height:1.6;color:var(--faint)}
 .style-edit .img-note{margin-inline:auto;text-align:center}
@@ -609,7 +609,7 @@ tbody tr:nth-child(even) td{background:var(--ivory)}
 /* ---------- about ---------- */
 .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:1.75rem}
 .stat-card{padding:1.15rem .9rem;text-align:center;border-radius:var(--r-md)}
-.stat-card strong{display:block;font-family:var(--serif);font-size:1.75rem;font-weight:600;line-height:1;color:var(--gold-dark)}
+.stat-card strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;line-height:1;color:var(--gold-dark)}
 .stat-card span{display:block;margin-top:.4rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,4vw,3.25rem);align-items:center}
 .two-col .media{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-1);background:var(--gold-soft)}
@@ -803,7 +803,7 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
   .brand-text strong{font-size:1rem}
   .brand-text span{font-size:.54rem;letter-spacing:.18em}
   .brand-mark{width:40px;height:40px;padding:4px;border-radius:9px}
-  .theme-toggle,.menu-toggle{width:38px;height:38px}
+  .theme-toggle,.menu-toggle{width:40px;height:40px}
   .hero-proof{gap:0}
   .hero-proof > div{padding-right:.7rem;margin-right:.7rem}
   .hero-proof strong{font-size:1.05rem}

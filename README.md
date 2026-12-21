@@ -52,7 +52,7 @@ GitHub Pages, both free.
 | Area | Before | Now |
 |---|---|---|
 | **Images** | Celebrity/Instagram photos pulled into the design gallery | Borrowed photos removed. Original studio photography generated for the shop: 6 fabric close-ups, 12 garment shots, studio models — no stock or celebrity licensing, no real people who are not the shop's own |
-| **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, **Bodoni Moda + Jost**, new gold crest logo, rounded cards, generous whitespace |
+| **Design** | Dark purple theme, broken layout, hidden duplicate YouTube iframes | Ivory + ink + brass-gold boutique theme, **Marcellus + Manrope**, new gold crest logo, rounded cards, generous whitespace |
 | **Pages** | 4 pages in `new project/` (space in folder name = ugly URLs) | 7 pages at root: Home, **Fabrics**, Designs, About, Contact, **Shop Info** (privacy/terms/refunds/care) + 404 |
 | **New Launch** | — | Dedicated **Fabrics page**: Premium Linen, Pure Cotton, Cotton Printed, Cotton Twill/Oxford, Linen–Cotton Blend, Formal Pant Cloth — with filters + comparison table |
 | **SEO** | Only `<title>`, no meta description, no sitemap, no schema | Full SEO: meta/OG/Twitter, canonical, geo tags, JSON-LD (Store + FAQ + Products), `sitemap.xml`, `robots.txt`, semantic HTML, alt text, breadcrumbs |

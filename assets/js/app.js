@@ -2,16 +2,6 @@
 (function () {
   'use strict';
 
-  /* ---------- Preloader (lightweight, with fallback) ---------- */
-  var preloader = document.getElementById('preloader');
-  function hidePreloader() {
-    if (!preloader) return;
-    preloader.classList.add('done');
-    setTimeout(function () { preloader.style.display = 'none'; }, 600);
-  }
-  window.addEventListener('load', hidePreloader);
-  setTimeout(hidePreloader, 2500); // fallback if load is slow
-
   /* ---------- Header scroll state ---------- */
   var header = document.querySelector('.site-header');
   function onScroll() {
@@ -30,20 +20,23 @@
     toggle.addEventListener('click', function () {
       var open = mobileMenu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? '✕' : '☰';
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     mobileMenu.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         mobileMenu.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = '☰';
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-label', 'Open menu');
       });
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
         mobileMenu.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = '☰';
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-label', 'Open menu');
         toggle.focus();
       }
     });

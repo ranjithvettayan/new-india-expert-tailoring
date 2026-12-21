@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){try{var s=localStorage.getItem('nit-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('nit-theme');document.documentElement.setAttribute('data-theme',s||'light');}catch(e){}})();</script>
   <title>About New India Expert Tailoring, Kallakurichi | 23+ Years of Gents Tailoring</title>
   <meta name="description" content="Since 2002, New India Expert Tailoring has served Kallakurichi with bespoke gents shirts, pants, safari & suits. Meet owner C. Ravichandhiran (30 yrs experience) and our story.">
   <meta name="keywords" content="about New India Expert Tailoring, tailor Kallakurichi history, C Ravichandhiran tailor, gents tailoring 23 years">
@@ -27,8 +27,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div id="preloader" aria-hidden="true"><span class="loader-mark">New India</span><span class="loader-bar"></span></div>
-  <div class="announce">✨ <strong>New Launch:</strong> Linen, Pure Cotton &amp; Cotton Printed fabrics now in shop — <a href="fabrics.html">Explore fabrics →</a></div>
+  <div class="announce"><strong>New Launch:</strong> Linen, Pure Cotton &amp; Cotton Printed fabrics now in shop — <a href="fabrics.html">Explore fabrics →</a></div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html"><img class="brand-mark" src="assets/images/logo.png" alt="New India Expert Tailoring logo" width="261" height="408"><span class="brand-text"><strong>New India</strong><span>Expert Tailoring</span></span></a>
@@ -42,10 +41,11 @@
       <div class="nav-cta">
         <a class="nav-call" href="tel:+919943357378"><i class="ic ic-phone nav-call-ic" aria-hidden="true"></i><span><small>Call the shop</small>+91 99433 57378</span></a>
         <a class="btn btn-primary btn-sm" href="contact.html">Book Measurement</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light / dark theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">☰</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light / dark theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span class="sr-only">Menu</span></button>
       </div>
     </div>
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="index.html">Home</a><a href="fabrics.html">Fabrics — New Launch ✦</a><a href="designs.html">Designs</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="tel:+919943357378"><i class="ic ic-phone ic-inline" aria-hidden="true"></i>+91 99433 57378</a><button type="button" class="mobile-theme" data-theme-toggle>🌗 Light / Dark mode</button></nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="index.html">Home</a><a href="fabrics.html">Fabrics — New Launch ✦</a><a href="designs.html">Designs</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="tel:+919943357378"><i class="ic ic-phone ic-inline" aria-hidden="true"></i>+91 99433 57378</a><a class="btn btn-primary" href="contact.html">Book a measurement</a>
+      <button type="button" class="mobile-theme" data-theme-toggle><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>Light / Dark mode</button></nav>
   </header>
 
   <main id="main">
@@ -101,15 +101,15 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="index.html"><img class="brand-mark" src="assets/images/logo.png" alt="" width="261" height="408"><span class="brand-text"><strong style="color:#fff">New India</strong><span>Expert Tailoring</span></span></a><p>Just because a suit fits, doesn't mean it looks good. You need a tailor. You want bespoke.</p><div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+        <div class="footer-brand"><a class="brand" href="index.html"><img class="brand-mark" src="assets/images/logo.png" alt="" width="261" height="408"><span class="brand-text"><strong style="color:#fff">New India</strong><span>Expert Tailoring</span></span></a><p>Just because a suit fits, doesn't mean it looks good. You need a tailor. You want bespoke.</p><div class="socials"><a href="https://wa.me/919943357378" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ic ic-chat" aria-hidden="true"></i></a><a href="tel:+919943357378" aria-label="Call the shop"><i class="ic ic-phone" aria-hidden="true"></i></a><a href="mailto:newindiaexperttailoring@gmail.com" aria-label="Email us"><i class="ic ic-mail" aria-hidden="true"></i></a><a href="https://maps.app.goo.gl/" target="_blank" rel="noopener" aria-label="Find the shop on the map"><i class="ic ic-pin" aria-hidden="true"></i></a></div></div>
         <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="fabrics.html">Fabrics — New Launch</a></li><li><a href="designs.html">Designs</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h4>Shop Info</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Refund Policy</a></li><li><a href="fabrics.html">Fabric Care Guide</a></li></ul></div>
-        <div><h4>Contact Us</h4><ul><li><a href="tel:+919943357378"><i class="ic ic-phone ic-inline" aria-hidden="true"></i>+91 99433 57378</a></li><li><a href="https://wa.me/919943357378" target="_blank" rel="noopener"><i class="ic ic-chat ic-inline" aria-hidden="true"></i>WhatsApp us</a></li><li><a href="mailto:newindiaexperttailoring@gmail.com">✉️ newindiaexperttailoring@gmail.com</a></li><li>📍 Puthu Veetu Santhu, Mahalakshmi Theater Opp., Usha Complex, Kallakurichi</li><li>🕘 Mon–Sat: 9 AM – 9 PM</li></ul></div>
+        <div><h4>Contact Us</h4><ul><li><a href="tel:+919943357378"><i class="ic ic-phone ic-inline" aria-hidden="true"></i>+91 99433 57378</a></li><li><a href="https://wa.me/919943357378" target="_blank" rel="noopener"><i class="ic ic-chat ic-inline" aria-hidden="true"></i>WhatsApp us</a></li><li><a href="mailto:newindiaexperttailoring@gmail.com"><i class="ic ic-mail ic-inline" aria-hidden="true"></i>newindiaexperttailoring@gmail.com</a></li><li>Puthu Veetu Santhu, Mahalakshmi Theater Opp., Usha Complex, Kallakurichi</li><li style="display:flex;gap:.5rem;align-items:center"><i class="ic ic-clock ic-inline" aria-hidden="true"></i>Mon–Sat: 9 AM – 9 PM</li></ul></div>
       </div>
       <div class="footer-bottom"><span>© <span id="year">2026</span> New India Expert Tailoring, Kallakurichi.</span><span>Made with care in Tamil Nadu</span></div>
     </div>
   </footer>
-  <a class="whatsapp-float" href="https://wa.me/919943357378" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+  <a class="whatsapp-float" href="https://wa.me/919943357378" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="ic ic-chat" aria-hidden="true"></i></a>
   <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/chatbot.js" defer></script>

@@ -59,7 +59,7 @@ GitHub Pages, both free.
 | **Bugs fixed** | `windows` typo, `querySelectionAll`, undefined `dots`, broken FAQ/menu JS | Rewritten `assets/js/app.js` — accessible accordion, mobile menu, filters, counters, reveal animations |
 | **Performance** | 4 MB preloader GIF, Swiper + Matomo + Unicons on every page | No heavy libs, CSS preloader, lazy images, deferred JS, preconnected fonts |
 | **Hosting** | GitHub Pages only (from subfolder) | Root-based: works on **GitHub Pages AND Netlify (free)** — `netlify.toml`, `_redirects`, `.nojekyll` included |
-| **Conversion** | Phone in footer only | Sticky call CTA, WhatsApp float (pre-filled messages), Book Measurement flow, Google Map, Formspree form with fabric dropdown |
+| **Conversion** | Phone in footer only | Sticky call CTA, Book Measurement flow, Google Map, Formspree form with fabric dropdown, WhatsApp + phone + email in the footer |
 | **Brand** | 87×136 pixelated gold thumbnail | The owner's own mark, re-cut at 3× with a contrast lift, in a charcoal plate with a gold hairline; proper favicon set (32 / 180 / 192 / 512) + `site.webmanifest` |
 | **Theme** | One fixed light palette | **Dark / light mode** — toggle in the header and mobile menu, remembered per visitor, no flash on load (ivory by default) |
 | **Assistant** | — | Client-side shop chatbot: 16-intent keyword engine (no cost, works offline) **plus an optional AI model** — swap the key/model in one block at the top of the file |

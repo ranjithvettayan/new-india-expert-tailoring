@@ -769,6 +769,7 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
   .hero-badge .dot{width:28px;height:28px}
   .hero-badge .dot .ic{width:14px;height:14px}
   .hero-badge strong{font-size:.76rem}
+  .badge-2{display:none}
   .hero-badge span span{font-size:.66rem}
   .nav-cta .btn{display:none}
   .hero-actions{gap:.6rem}

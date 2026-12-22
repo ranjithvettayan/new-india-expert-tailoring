@@ -13,8 +13,8 @@ Idempotent: an existing ?v= is replaced, never duplicated.
 """
 import hashlib, pathlib, re
 
-EXTS = r"(?:jpg|jpeg|png|svg|webp|gif|avif)"
-REF = re.compile(r"(assets/images/[A-Za-z0-9._@\-]+\." + EXTS + r")(\?v=[0-9a-f]+)?")
+EXTS = r"(?:jpg|jpeg|png|svg|webp|gif|avif|css|js)"
+REF = re.compile(r"(assets/(?:images|css|js)/[A-Za-z0-9._@\-]+\." + EXTS + r")(\?v=[0-9a-f]+)?")
 
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent

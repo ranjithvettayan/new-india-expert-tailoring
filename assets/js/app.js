@@ -176,6 +176,8 @@
 
     function set(mode) {
       root.setAttribute('data-theme', mode);
+      var tc = document.getElementById('themeColor');
+      if (tc) tc.setAttribute('content', mode === 'dark' ? '#191411' : '#FAF7F1');
       try { localStorage.setItem('nit-theme', mode); } catch (e) {}
       paint();
     }

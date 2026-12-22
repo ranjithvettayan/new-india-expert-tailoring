@@ -1,0 +1,56 @@
+# Netlify config — New India Expert Tailoring (static site, no build step)
+# Publish directory is the repo root. Build command is intentionally empty.
+[build]
+  publish = "."
+  command = ""
+
+# Serverless function that keeps the OpenRouter key server-side
+[functions]
+  directory = "netlify/functions"
+
+# Pretty URLs: /fabrics.html -> /fabrics (Netlify serves this automatically)
+# Redirects for old "new project" URLs (if anyone bookmarked them)
+[[redirects]]
+  from = "/new%20project/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/new project/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/new%20project/*"
+  to = "/:splat"
+  status = 301
+
+# Security + caching headers (GitHub Pages cannot do this — Netlify can)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# filenames are not hashed, so a year-long cache would freeze the design
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

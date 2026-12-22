@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ranjithvettayan.github.io/new-india-expert-tailoring/sitemap.xml

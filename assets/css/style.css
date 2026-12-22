@@ -694,6 +694,9 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
 .chat-launcher:hover{transform:translateY(-2px)}
 .chat-launcher[aria-expanded="true"]{background:var(--gold-dark);opacity:0;transform:translateY(10px);pointer-events:none}
 .chat-panel{
+  /* it is a <section>, and section{padding-block:var(--sp)} is a page rule.
+     Reset it or the panel carries ~50px of dead space top and bottom. */
+  padding:0;
   position:fixed;right:18px;bottom:84px;z-index:71;
   width:min(368px,calc(100vw - 2rem));
   /* a fixed height, not just a max: the children always fit, so nothing is

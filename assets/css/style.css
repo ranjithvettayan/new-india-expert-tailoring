@@ -61,33 +61,45 @@
 
 /* ---------- dark theme ---------- */
 html[data-theme="dark"]{
-  --ivory:#0D0B09;
-  --paper:#131009;
-  --card:#1A1613;
+  /* warm espresso, not black: #0D0B09 read as a hole on phones */
+  --ivory:#191411;
+  --paper:#1E1813;
+  --card:#251E18;
   --ink:#F4EEE2;
-  --charcoal:#E2D8C8;
-  --muted:#B3A795;
-  --faint:#958979;
+  --charcoal:#E0D6C5;
+  --muted:#BAAE9C;
+  --faint:#9C8F7D;
 
   --gold:#C9A96A;
   --gold-dark:#DCBB80;
-  --gold-soft:#241E16;
+  --gold-soft:#2C2418;
 
-  --line:#2C2620;
-  --line-2:#3A322A;
+  --line:#362B21;
+  --line-2:#47392B;
 
-  --dark:#100D0A;
-  --dark-2:#1D1811;
+  --dark:#14100D;
+  --dark-2:#221B14;
   --on-dark:#F7F1E5;
-  --on-dark-muted:#B7AB99;
+  --on-dark-muted:#BFB3A1;
 
-  --sh-1:0 1px 2px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.45);
-  --sh-2:0 20px 44px rgba(0,0,0,.6);
+  --sh-1:0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.4);
+  --sh-2:0 20px 44px rgba(0,0,0,.55);
 
-  --pill-bg:#241E16;
-  --pill-fg:#F2E7D3;
-  --header-bg:rgba(13,11,9,.9);
+  --pill-bg:#2C2418;
+  --pill-fg:#F4E9D6;
+  --header-bg:rgba(25,20,17,.86);
   color-scheme:dark;
+}
+
+/* a woven cloth texture, barely there: two sets of crossing hairlines, the way
+   fabric reads in low light. Plus a warm glow from the top so the page has a
+   light source instead of being flat black. */
+html[data-theme="dark"] body{
+  background-color:var(--ivory);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,169,106,.055) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(201,169,106,.038) 0 1px, transparent 1px 7px),
+    radial-gradient(1100px 520px at 50% -8%, rgba(201,169,106,.07), transparent 70%);
 }
 html{color-scheme:light}
 

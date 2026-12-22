@@ -692,23 +692,31 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
 .chat-launcher .ic{width:18px;height:18px;color:var(--gold)}
 .chat-launcher-ic{display:grid;place-items:center;color:var(--gold)}
 .chat-launcher:hover{transform:translateY(-2px)}
-.chat-launcher[aria-expanded="true"]{background:var(--gold-dark)}
+.chat-launcher[aria-expanded="true"]{background:var(--gold-dark);opacity:0;transform:translateY(10px);pointer-events:none}
 .chat-panel{
   position:fixed;right:18px;bottom:84px;z-index:71;
-  width:min(368px,calc(100vw - 2rem));max-height:min(560px,calc(100vh - 180px));
-  display:flex;flex-direction:column;overflow:hidden;
+  width:min(368px,calc(100vw - 2rem));
+  /* a fixed height, not just a max: the children always fit, so nothing is
+     clipped and the input can never scroll the panel itself */
+  height:min(560px,calc(100vh - 180px));
+  height:min(560px,calc(100dvh - 180px));
+  display:flex;flex-direction:column;
+  /* clip, not hidden: hidden is still a scroll container, and focusing the
+     input would scroll the panel - that is what left a blank strip on top */
+  overflow:hidden;overflow:clip;
+  overscroll-behavior:contain;
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
   box-shadow:0 28px 60px rgba(0,0,0,.28);
 }
 .chat-panel[hidden]{display:none}
-.chat-head{display:flex;align-items:center;gap:.65rem;padding:.85rem 1rem;background:var(--dark);color:#fff}
+.chat-head{display:flex;align-items:center;gap:.65rem;padding:.85rem 1rem;background:var(--dark);color:#fff;position:sticky;top:0;z-index:2;flex:0 0 auto}
 .chat-head img{border-radius:9px;flex:0 0 auto;height:34px;width:34px;object-fit:contain;background:#151210;border:1px solid rgba(185,151,91,.5);padding:3px;box-sizing:border-box}
 .chat-title{flex:1;line-height:1.2;min-width:0}
 .chat-title strong{display:block;font-family:var(--serif);font-size:1rem;color:#fff}
 .chat-title span{font-size:.7rem;color:#C7BBA6}
 .chat-close{background:none;color:#C7BBA6;font-size:.95rem;line-height:1;padding:.35rem;border-radius:8px}
 .chat-close:hover{color:#fff;background:rgba(255,255,255,.1)}
-.chat-log{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.5rem;background:var(--paper);min-height:190px}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.9rem;display:flex;flex-direction:column;gap:.5rem;background:var(--paper)}
 .chat-msg{max-width:88%;padding:.6rem .85rem;border-radius:14px;font-size:.86rem;line-height:1.55;color:var(--charcoal);background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;animation:chatIn .3s var(--ease) both}
 .chat-msg.user{background:var(--pill-bg);color:var(--pill-fg);border-color:transparent;border-radius:14px;border-bottom-right-radius:5px;align-self:flex-end}
 .chat-msg a{color:var(--gold-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -719,7 +727,7 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
 .chat-msg.typing i:nth-child(3){animation-delay:.36s}
 @keyframes chatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes chatDot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
-.chat-chips{display:flex;gap:.35rem;flex-wrap:wrap;padding:.55rem .7rem;background:var(--paper);border-top:1px solid var(--line)}
+.chat-chips{display:flex;gap:.35rem;flex-wrap:wrap;padding:.55rem .7rem;background:var(--paper);border-top:1px solid var(--line);flex:0 0 auto}
 .chat-chips:empty{display:none}
 .chat-chip{
   padding:.34rem .7rem;border-radius:var(--r-pill);
@@ -727,7 +735,7 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
   font-size:.72rem;font-weight:700;
 }
 .chat-chip:hover{background:var(--gold);color:#191510;border-color:var(--gold)}
-.chat-form{display:flex;gap:.45rem;padding:.6rem .7rem;background:var(--paper);border-top:1px solid var(--line)}
+.chat-form{display:flex;gap:.45rem;padding:.6rem .7rem;background:var(--paper);border-top:1px solid var(--line);flex:0 0 auto}
 .chat-form input{
   flex:1;min-width:0;padding:.6rem .8rem;border-radius:var(--r-pill);
   border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:.86rem;
@@ -738,8 +746,13 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
   display:grid;place-items:center;background:var(--pill-bg);color:var(--pill-fg);font-size:.95rem;
 }
 .chat-form button:hover{background:var(--gold-dark);color:#fff}
-.chat-note{padding:.5rem .8rem .65rem;font-size:.66rem;text-align:center;color:var(--faint);background:var(--paper)}
+.chat-note{padding:.5rem .8rem .65rem;font-size:.66rem;text-align:center;color:var(--faint);background:var(--paper);flex:0 0 auto}
 .chat-note a{color:var(--gold-dark);font-weight:700}
+/* very short screens (landscape phones): the log matters more than the footnote */
+@media (max-height:520px){
+  .chat-note{display:none}
+  .chat-chips{padding:.4rem .55rem}
+}
 
 /* ============================================================
    Responsive — 1120 / 900 / 680 / 460
@@ -796,7 +809,7 @@ html[data-theme="dark"] .map-wrap iframe{filter:invert(.92) hue-rotate(180deg) s
   .faq-a p{padding-right:0}
   .chat-launcher{bottom:16px;padding:.65rem .75rem}
   .chat-launcher span{display:none}
-  .chat-panel{right:.75rem;left:.75rem;width:auto;bottom:76px;max-height:calc(100vh - 110px)}
+  .chat-panel{right:.75rem;left:.75rem;width:auto;bottom:76px;height:calc(100vh - 128px);height:calc(100dvh - 128px)}
   .style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   .style-card figcaption{padding:.8rem .85rem 1rem}
   .style-card figcaption strong{font-size:.9rem}

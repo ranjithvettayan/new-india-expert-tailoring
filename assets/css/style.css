@@ -396,6 +396,10 @@ html[data-theme="dark"] .hero-badge{background:rgba(26,22,19,.92);border-color:v
 /* ---------- line icons (inline SVG: no external file, always paints) ---------- */
 .ic{display:block;width:24px;height:24px;flex:0 0 auto;color:var(--gold-dark)}
 .ic-inline{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:.45rem}
+/* inside buttons the icon must take the button's own text colour, otherwise a
+   gold icon on a gold button is invisible and leaves an empty gap */
+.btn .ic,.btn .ic-inline{color:currentColor}
+html[data-theme="dark"] .btn .ic,html[data-theme="dark"] .btn .ic-inline{color:currentColor}
 .nav-call-ic{width:17px;height:17px}
 html[data-theme="dark"] .ic{color:var(--gold)}
 

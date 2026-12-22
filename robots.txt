@@ -1,4 +1,28 @@
 User-agent: *
 Allow: /
 
+# The site is public information about one shop; assistants are welcome to read it.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://new-india-expert-tailoring.netlify.app/sitemap.xml
+# Machine-readable summary of the shop:
+# https://new-india-expert-tailoring.netlify.app/llms.txt

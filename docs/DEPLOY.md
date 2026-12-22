@@ -5,9 +5,30 @@ This file covers both, plus how to hand a preview link to someone else.
 
 ---
 
-## 0. Netlify — the route to take now
+## 0. Netlify — where the site now lives
 
-Netlify takes this repo as it is: no build command, no framework, publish directory `/`.
+**Already connected.** The Netlify project `new-india-expert-tailoring` is linked to
+this repository, so there is nothing left to set up:
+
+| | |
+|---|---|
+| Live URL | https://new-india-expert-tailoring.netlify.app |
+| Production branch | `main` |
+| Build command | *(empty)* |
+| Publish directory | `.` |
+| Deploy previews | one per pull request, e.g. `deploy-preview-1--new-india-expert-tailoring.netlify.app` |
+| Canonical tags | point at the live URL, set by `tools/set-site-url.py` |
+
+Pushing to `main` (or merging a PR into it) rebuilds and republishes automatically.
+`netlify.toml` supplies the headers, the cache rules and the 301s from the old
+`new project/` URLs, which have now been deleted from the repository.
+
+**One thing left to switch off:** GitHub Pages is still configured for a branch
+called `master`, which does not exist, so `ranjithvettayan.github.io/...` stays
+dead. Either leave it dead (Netlify is the host now) or remove it in
+**Settings → Pages**. Do not point Pages at `main` as well — two hosts serving the
+same pages splits your search ranking.
+
 
 **Fastest (drag and drop, no account linking):**
 1. https://app.netlify.com/drop

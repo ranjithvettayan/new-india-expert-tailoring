@@ -24,8 +24,9 @@ Three problems in one line:
 - a website that 404s is one of the strongest signals Google uses for "this
   business may not be real"
 
-**Fix:** put the site on Netlify (see `docs/DEPLOY.md`), then paste the working
-`https://….netlify.app` (or custom domain) into the profile's *Website* field.
+**Fix:** the site is now live at **https://new-india-expert-tailoring.netlify.app** —
+paste exactly that into the profile's *Website* field, replacing the dead
+`/new project/` address. The old folder has been deleted from the repository.
 
 ---
 

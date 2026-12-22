@@ -478,8 +478,18 @@
     });
   }
 
+  // Belt and braces: whatever the viewport units do on a given device, the
+  // panel is clamped to real pixels here.
+  function clampPanel() {
+    if (panel.hidden) return;
+    panel.style.maxHeight = '';
+    var room = window.innerHeight - 72;
+    if (panel.offsetHeight > room) panel.style.maxHeight = room + 'px';
+  }
+
   function open() {
     panel.hidden = false;
+    clampPanel();
     launcher.setAttribute('aria-expanded', 'true');
     root.classList.add('open');
     if (!started) {
@@ -503,6 +513,8 @@
   });
   closeBtn.addEventListener('click', function () { close(true); });
   form.addEventListener('submit', function (e) { e.preventDefault(); handle(); });
+  window.addEventListener('resize', clampPanel);
+  window.addEventListener('orientationchange', function () { setTimeout(clampPanel, 250); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !panel.hidden) close(true);
   });

@@ -34,11 +34,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# filenames are not hashed, so a year-long cache would freeze the design
+# image URLs now carry ?v=<content hash>, so a long cache is safe: changing a
+# file changes its URL. Replaced images show up immediately.
 [[headers]]
   for = "/assets/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/css/*"
